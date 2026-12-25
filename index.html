@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-version="d2bfbc2e342f">
+<html lang="en" data-version="a124ba316b11">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gsyOv7inzVa9Mz09dAJtFF1wI89CyXqbo9RKo16Z8l4='; style-src 'sha256-VT9Ru8C9U/8b3Q7DjCdhyl5bQrfSMpfsPPZ6cz/aMqI='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DdGM5gqY3sVMNFy2PewtbgLGxmbdA5Su68wHK/Kh8Wo='; style-src 'sha256-rN+APnHPoWgtvFLoOnJ4uk5LVQAkf21TXlS98QBOyOQ='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Annota Reader" />
@@ -40,7 +40,8 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+html { background: var(--paper); overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font-family: 'Literata', Georgia, serif; touch-action: manipulation; }
 [hidden] { display: none !important; }
 
@@ -77,6 +78,7 @@ body { margin: 0; color: var(--ink); font-family: 'Literata', Georgia, serif; to
   box-shadow: 0 -4px 18px rgba(28, 27, 25, 0.12);
   font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.4;
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
 }
 .bar > * { max-width: 760px; margin: 0 auto; }
 .bar-words { color: var(--ink-faint); padding-bottom: 10px; }
@@ -135,9 +137,35 @@ body { margin: 0; color: var(--ink); font-family: 'Literata', Georgia, serif; to
 .front-entry { border-bottom: 1px solid var(--rule); }
 .front-book, .front-row { display: block; width: 100%; min-height: 48px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
 .front-book { padding: 12px 0; }
+
+.page, .bar { overflow-wrap: anywhere; }
 .front-book-title { display: block; font-size: 18px; line-height: 1.4; }
 .front-row { padding: 10px 0 10px 24px; font-size: 17px; border-top: 1px solid var(--rule); }
 .front-foot { margin-top: 32px; }
+
+
+@media (max-width: 600px) {
+  :root { --read-size: 18px; --read-leading: 1.6; }
+  .page { padding: calc(20px + env(safe-area-inset-top)) 16px 260px 38px; }
+  .page:not(:has(.reading-text)) { padding-left: 18px; padding-right: 18px; }
+  .reading-text p { text-indent: 1.2em; }
+  .reading-page-head::before { left: -36px; width: 28px; font-size: 11.5px; }
+  .bar { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .bar-tag, .bar-button { min-height: 48px; }
+  
+  .bar-tags { max-height: 276px; }
+  .top { gap: 6px; padding-left: 4px; padding-right: 10px; }
+  .top-back { min-height: 48px; }
+  .top-sync { min-width: 56px; }
+  .front-title { font-size: 26px; }
+  .front-row { padding-left: 16px; }
+  .front-link { margin-left: -6px; }
+}
+
+@media (max-height: 380px) {
+  .bar:has(.note-box) .bar-words { display: none; }
+  .note-box { height: 72px; }
+}
 </style>
     <script type="module">const max = (a, b) => [Math.max(a.v[0], b.v[0]), Math.max(a.v[1], b.v[1])];
 const covers = (a, b) => a.v[0] >= b.v[0] && a.v[1] >= b.v[1];
@@ -160,11 +188,11 @@ function join(a, b, apart) {
 		value
 	};
 }
-const BOTH_NOTES = "[Changed on both the iPad and the laptop before they had met. Above: the iPad’s. Below: the laptop’s.]";
-function bothNotes(ipad, laptop) {
-	if (ipad.includes(laptop)) return ipad;
-	if (laptop.includes(ipad)) return laptop;
-	return `${ipad}\n\n${BOTH_NOTES}\n\n${laptop}`;
+const BOTH_NOTES = "[Changed in both places before they had met. Above: as written on the iPad or phone. Below: as written on the laptop.]";
+function bothNotes(reader, laptop) {
+	if (reader.includes(laptop)) return reader;
+	if (laptop.includes(reader)) return laptop;
+	return `${reader}\n\n${BOTH_NOTES}\n\n${laptop}`;
 }
 function joinMarks(a, b) {
 	return {
@@ -176,7 +204,7 @@ function joinMarks(a, b) {
 	};
 }
 const changed = (field, side, value, at) => ({
-	v: side === "ipad" ? [field.v[0] + 1, field.v[1]] : [field.v[0], field.v[1] + 1],
+	v: side === "reader" ? [field.v[0] + 1, field.v[1]] : [field.v[0], field.v[1] + 1],
 	at: Math.max(at, field.at + 1),
 	value
 });
@@ -203,10 +231,26 @@ function newMark(id, place, tag, note, at) {
 	};
 }
 function hasReached(mine, theirs, side) {
-	const n = side === "ipad" ? 0 : 1;
+	const n = side === "reader" ? 0 : 1;
 	return theirs !== void 0 && theirs.tag.v[n] >= mine.tag.v[n] && theirs.note.v[n] >= mine.note.v[n] && theirs.gone.v[n] >= mine.gone.v[n];
 }
 const drawerOf = (markId) => (parseInt(markId.slice(0, 2), 16) & 63).toString(16).padStart(2, "0");
+const HEX2 = "[0-9a-f]{2}";
+const ID = "[0-9a-f]{8}";
+const READER_FILE = new RegExp(`^r/(${ID})/(${HEX2}|about)$`);
+const ANSWER_FILE = new RegExp(`^l/(?:(${ID})/)?${HEX2}$`);
+const FIRST_FILE = new RegExp(`^i/${HEX2}$`);
+const DESK_FILE = new RegExp(`^l/[mn]${HEX2}$`);
+function readerOf(path) {
+	const [, reader] = READER_FILE.exec(path) ?? [];
+	return reader ? { reader } : FIRST_FILE.test(path) ? { reader: null } : null;
+}
+function answeredTo(path) {
+	const found = ANSWER_FILE.exec(path);
+	return found && { reader: found[1] ?? null };
+}
+const readerPath = (reader, drawer) => `r/${reader}/${drawer}`;
+const newReaderId = () => Array.from(crypto.getRandomValues(/* @__PURE__ */ new Uint8Array(4)), (b) => b.toString(16).padStart(2, "0")).join("");
 var WrongKey = class extends Error {};
 const BLOCK = 1024;
 function toBase64(bytes) {
@@ -482,13 +526,30 @@ function paragraphsWithHeads(text, heads) {
 	}
 	return out;
 }
+const agent = navigator.userAgent;
+const ANDROID = /Android/.test(agent);
+const KIND = ANDROID ? /Mobile/.test(agent) ? "phone" : "tablet" : /iPhone/.test(agent) ? "phone" : /iPad/.test(agent) || /Macintosh/.test(agent) && navigator.maxTouchPoints > 1 ? "iPad" : "computer";
+const HERE = `this ${KIND}`;
+const BROWSER = /Chrome\//.test(agent) ? "Chrome" : "Safari";
+const BROWSER_VERSION = `${BROWSER} ${/(?:Chrome|Version)\/([\d.]+)/.exec(agent)?.[1] ?? "unknown"}`;
+const INSTALL_STEPS = ANDROID ? [
+	"In Chrome, not another browser, tap the three dots at the top right.",
+	"Tap “Install and create shortcut”, then “Install”. On some phones the first of these is called “Add to Home screen” or “Install app”. Do not choose “Create shortcut”: a shortcut is not the app.",
+	"Close Chrome and tap the Annota Reader icon."
+] : [
+	"Tap the Share button at the top of Safari: a square with an arrow pointing up.",
+	"Scroll down the list and tap “Add to Home Screen”, then “Add”.",
+	"Close Safari and tap the Annota Reader icon."
+];
+const FIND_FILE = `Open the file “Annota library.annota” from the Annota Reader folder in your Google Drive.${ANDROID ? " In the window that opens, tap the three lines at the top left to find Drive." : ""}`;
+const DANGER = ANDROID ? "Do not clear Chrome’s “Cookies and site data” while marks are waiting. Chrome keeps this app’s storage, so that deletes the library here and every mark still waiting. So can uninstalling the app. Marks that have synced are safe on the laptop." : "Deleting this app’s icon also deletes marks that are still waiting.";
 const changesHere = (m) => [
 	m.tag,
 	m.note,
 	m.gone
 ].map((f) => f.v[0]).join(".");
 const hasLeft = (o) => o.left === changesHere(o.mark);
-const onLaptop = (o) => hasReached(o.mark, o.laptop?.mark, "ipad");
+const onLaptop = (o) => hasReached(o.mark, o.laptop?.mark, "reader");
 const isFirst = (o) => "madeAt" in o.mark;
 function fromFirst({ mark: m }) {
 	const { projectId, bookId, bookTitle, fingerprint, story, storyTitle, version, page, start, end, words, madeAt } = m;
@@ -583,7 +644,7 @@ function open$1() {
 		};
 		asked.onerror = () => {
 			opening = null;
-			reject(asked.error ?? /* @__PURE__ */ new Error("The iPad would not open its storage"));
+			reject(asked.error ?? /* @__PURE__ */ new Error("the storage would not open"));
 		};
 	});
 }
@@ -592,7 +653,7 @@ async function write(tables, act) {
 	await new Promise((resolve, reject) => {
 		const t = db.transaction(tables, "readwrite", { durability: "strict" });
 		t.oncomplete = () => resolve();
-		t.onabort = t.onerror = () => reject(t.error ?? /* @__PURE__ */ new Error("The iPad did not store it"));
+		t.onabort = t.onerror = () => reject(t.error ?? /* @__PURE__ */ new Error("it was not stored"));
 		act(t);
 	});
 }
@@ -601,7 +662,7 @@ async function read(table, ask) {
 	return new Promise((resolve, reject) => {
 		const asked = ask(db.transaction(table).objectStore(table));
 		asked.onsuccess = () => resolve(asked.result);
-		asked.onerror = () => reject(asked.error ?? /* @__PURE__ */ new Error("The iPad could not read its storage"));
+		asked.onerror = () => reject(asked.error ?? /* @__PURE__ */ new Error("the storage could not be read"));
 	});
 }
 const shelf$1 = () => read("facts", (s) => s.get("shelf"));
@@ -614,7 +675,7 @@ async function changeMarks(change) {
 	await new Promise((resolve, reject) => {
 		const t = db.transaction("marks", "readwrite", { durability: "strict" });
 		t.oncomplete = () => resolve();
-		t.onabort = t.onerror = () => reject(t.error ?? /* @__PURE__ */ new Error("The iPad did not store it"));
+		t.onabort = t.onerror = () => reject(t.error ?? /* @__PURE__ */ new Error("it was not stored"));
 		const marks = t.objectStore("marks");
 		const asked = marks.getAll();
 		asked.onsuccess = () => {
@@ -665,6 +726,16 @@ const joinIn = (fromLaptop, fromHere) => changeMarks((all) => {
 	}
 	return [...put.values()];
 });
+async function identity() {
+	const known = await fact("reader");
+	if (known) return known;
+	const made = {
+		id: newReaderId(),
+		first: await fact("sync") !== void 0
+	};
+	await saveFact("reader", made);
+	return made;
+}
 const haveLeft = (sent) => changeMarks((all) => all.filter((o) => sent.has(o.mark.id)).map((o) => ({
 	...o,
 	left: sent.get(o.mark.id)
@@ -750,7 +821,7 @@ async function look(openings) {
 		proven: false,
 		line: `This app needs the internet to open: ${why}.`
 	});
-	if (!("serviceWorker" in navigator)) return no("this iPad does not let an app keep itself");
+	if (!("serviceWorker" in navigator)) return no(`${HERE} does not let an app keep itself`);
 	try {
 		await mend();
 		let answer = await askAgain();
@@ -769,11 +840,11 @@ async function look(openings) {
 	};
 	if (openings.slice(1).some((o) => o.keeper !== "missing" && o.version === VERSION)) return {
 		proven: false,
-		line: "The app is kept on this iPad, but the iPad did not use that copy this time. It may need the internet to open."
+		line: `The app is kept on ${HERE}, but that copy was not used this time. It may need the internet to open.`
 	};
 	return {
 		proven: false,
-		line: "The app is kept on this iPad now. Close it fully and open it once more: that opening is the test."
+		line: `The app is kept on ${HERE} now. Close it fully and open it once more: that opening is the test.`
 	};
 }
 async function check() {
@@ -809,7 +880,7 @@ async function check() {
 			good: answer === "kept"
 		},
 		{
-			label: "Protected storage: the iPad will not clear it by itself",
+			label: `Protected storage: the ${KIND} will not clear it by itself`,
 			value: safe ? "Yes" : "Not granted",
 			good: safe === true
 		},
@@ -829,8 +900,8 @@ async function check() {
 			good: null
 		},
 		{
-			label: "iPad and Safari",
-			value: /Version\/([\d.]+)/.exec(navigator.userAgent)?.[1] ?? navigator.userAgent,
+			label: "Device and browser",
+			value: `${KIND}, ${BROWSER_VERSION}`,
 			good: null
 		}
 	];
@@ -1000,7 +1071,7 @@ var GitHub = class {
 	async begin() {
 		const reply = await this.ask("PUT", `/repos/${this.access.repo}/contents/README.md`, {
 			message: "start",
-			content: btoa("Closed files, written by one app on two devices.\n"),
+			content: btoa("Closed files, written by one app on a few devices.\n"),
 			committer: AUTHOR,
 			author: AUTHOR,
 			branch: "main"
@@ -1061,7 +1132,6 @@ var GitHub = class {
 		throw new SyncTrouble("other", "GitHub was busy with other changes.", 3e4);
 	}
 };
-const OURS = /^(i\/[0-9a-f]{2}|l\/m?[0-9a-f]{2}|l\/about)$/;
 const accessName = (a) => `${a.repo} ${a.keyId}`;
 const KEY_CHANGED = "The laptop has made a new key. Open the newest library file.";
 async function syncOnce(device, hub = new GitHub(device.access)) {
@@ -1080,7 +1150,7 @@ async function syncOnce(device, hub = new GitHub(device.access)) {
 	for (let turn = 0; turn < 4; turn++) {
 		memory.seen = await hub.look(memory.seen) ?? memory.seen;
 		const { files } = memory.seen;
-		const news = Object.keys(files).filter((path) => OURS.test(path) && memory.read[path] !== files[path]);
+		const news = Object.keys(files).filter((path) => device.reads(path) && memory.read[path] !== files[path]);
 		const opened = {};
 		for (let i = 0; i < news.length; i += 6) await Promise.all(news.slice(i, i + 6).map(async (path) => {
 			const text = await hub.read(files[path]);
@@ -1089,7 +1159,7 @@ async function syncOnce(device, hub = new GitHub(device.access)) {
 			} catch (error) {
 				if (!(error instanceof WrongKey)) throw error;
 				if (text.split(".")[1] === device.access.keyId) throw new SyncTrouble("other", "A file on GitHub was damaged. It was not used, and what is here is unchanged.");
-				if (path === "l/about" && device.mine === "i") throw new SyncTrouble("project", KEY_CHANGED);
+				if (path === "l/about" && device.side === "reader") throw new SyncTrouble("project", KEY_CHANGED);
 			}
 		}));
 		if (Object.keys(opened).length > 0) await device.takeIn(opened);
@@ -1108,7 +1178,7 @@ async function syncOnce(device, hub = new GitHub(device.access)) {
 		await device.wasSent(going);
 		await device.saveMemory(memory);
 		sent = true;
-		if (Object.keys(memory.seen.files).every((path) => !OURS.test(path) || memory.read[path] === memory.seen.files[path])) return true;
+		if (Object.keys(memory.seen.files).every((path) => !device.reads(path) || memory.read[path] === memory.seen.files[path])) return true;
 	}
 	return sent;
 }
@@ -1179,36 +1249,52 @@ var Keeper = class {
 		}
 	}
 };
+const SIGN_OF_LIFE = 18e5;
 let skew = 0;
 const now = () => Date.now() + skew;
-function ipad(access, cameIn) {
+function reader(access, me, cameIn) {
+	const about = readerPath(me.id, "about");
 	let going = /* @__PURE__ */ new Map();
 	return {
-		mine: "i",
+		side: "reader",
 		access,
+		reads: (path) => {
+			const from = answeredTo(path);
+			if (from) return from.reader === me.id || from.reader === null && me.first;
+			return path === "l/about" || DESK_FILE.test(path) || path !== about && readerOf(path)?.reader === me.id || me.first && FIRST_FILE.test(path);
+		},
 		memory: async () => await fact("sync") ?? null,
 		saveMemory: async (memory) => {
 			skew = memory.skew;
 			await saveFact("sync", memory);
 		},
-		startAgain: noneHaveLeft,
+		startAgain: async () => {
+			await saveFact("told", 0);
+			await noneHaveLeft();
+		},
 		takeIn: async (files) => {
-			const paths = Object.keys(files);
-			const laptop = paths.filter((p) => /^l\/[0-9a-f]{2}$/.test(p)).flatMap((p) => files[p].marks);
-			const here = paths.filter((p) => p.startsWith("i/")).flatMap((p) => files[p].marks);
-			if (laptop.length + here.length > 0) await joinIn(laptop, here);
-			const desk = paths.filter((p) => p.startsWith("l/m"));
-			if (desk.length > 0) await saveFact("desk", {
+			const answers = [];
+			const here = [];
+			const desk = {};
+			const mine = new Set((await ownMarks()).map((o) => o.mark.id));
+			for (const [path, content] of Object.entries(files)) {
+				const from = answeredTo(path);
+				if (from) answers.push(...content.marks.filter((c) => from.reader !== null || mine.has(c.mark.id)));
+				else if (readerOf(path)) here.push(...content.marks);
+				else if (DESK_FILE.test(path)) desk[path] = content.marks;
+			}
+			if (answers.length + here.length > 0) await joinIn(answers, here);
+			if (Object.keys(desk).length > 0) await saveFact("desk", {
 				...await fact("desk") ?? {},
-				...Object.fromEntries(desk.map((p) => [p, files[p].marks]))
+				...desk
 			});
-			const about = files["l/about"];
-			if (about) {
-				await saveFact("about", about);
-				if (about.token !== access.token) await saveFact("access", {
+			const told = files["l/about"];
+			if (told) {
+				await saveFact("about", told);
+				if (told.token !== access.token) await saveFact("access", {
 					...access,
-					token: about.token,
-					ends: about.ends
+					token: told.token,
+					ends: told.ends
 				});
 			}
 			await cameIn();
@@ -1218,7 +1304,7 @@ function ipad(access, cameIn) {
 			if (desk && Object.keys(desk).some((p) => !(p in there))) await saveFact("desk", Object.fromEntries(Object.entries(desk).filter(([p]) => p in there)));
 			const drawers = /* @__PURE__ */ new Map();
 			for (const o of await ownMarks()) {
-				const path = `i/${drawerOf(o.mark.id)}`;
+				const path = readerPath(me.id, drawerOf(o.mark.id));
 				drawers.set(path, [...drawers.get(path) ?? [], o]);
 			}
 			going = /* @__PURE__ */ new Map();
@@ -1228,15 +1314,26 @@ function ipad(access, cameIn) {
 				files[path] = { marks: marks.map((o) => o.mark) };
 				for (const o of marks) going.set(o.mark.id, changesHere(o.mark));
 			}
+			if (me.first) {
+				for (const path of Object.keys(there)) if (FIRST_FILE.test(path)) files[path] = null;
+			}
+			if (Object.keys(files).length > 0 || !(about in there) || now() - (await fact("told") ?? 0) > SIGN_OF_LIFE) files[about] = {
+				kind: KIND,
+				at: now()
+			};
 			return files;
 		},
-		wasSent: () => haveLeft(going)
+		wasSent: async (files) => {
+			await haveLeft(going);
+			if (files[about]) await saveFact("told", files[about].at);
+		}
 	};
 }
 async function startSyncing(cameIn, tell) {
 	skew = (await fact("sync"))?.skew ?? 0;
 	if (!await fact("access")) return null;
-	const keeper = new Keeper(async () => syncOnce(ipad(await fact("access"), cameIn)), tell, () => document.visibilityState === "visible");
+	const me = await identity();
+	const keeper = new Keeper(async () => syncOnce(reader(await fact("access"), me, cameIn)), tell, () => document.visibilityState === "visible");
 	document.addEventListener("visibilitychange", () => void (async () => {
 		if (document.visibilityState === "visible" || (await ownMarks()).some((o) => !hasLeft(o))) await keeper.now();
 		else keeper.stop();
@@ -1308,7 +1405,9 @@ function marksToPaint() {
 }
 function laptopMarks(story) {
 	if (!desk) return story.marks;
-	return Object.values(desk).flat().filter((m) => m.story === story.key && m.version === story.version);
+	const mine = own.filter((o) => o.mark.place.story === story.key);
+	const drawn = mine.flatMap((o) => o.mark.gone.value ? [] : standsAt(o, story) ?? []);
+	return Object.values(desk).flat().filter((m) => m.story === story.key && m.version === story.version && !mine.some((o) => o.mark.id === m.from?.mark) && !drawn.some((d) => d.start === m.start && d.end === m.end));
 }
 const tags = () => about?.tags ?? shelf?.tags ?? [];
 const tagOf = (id) => tags().find((t) => t.id === id) ?? null;
@@ -1381,7 +1480,7 @@ function tagButtons(act) {
 }
 function barForSelection(note) {
 	if (!chosen) return hideBar();
-	if (chosen.differs !== null) return showBar([line(`Not kept. Safari says you selected “${short(chosen.differs)}”, and Annota reads “${short(chosen.words)}”. Select it again.`, "refused")]);
+	if (chosen.differs !== null) return showBar([line(`Not kept. ${BROWSER} says you selected “${short(chosen.differs)}”, and Annota reads “${short(chosen.words)}”. Select it again.`, "refused")]);
 	showBar([
 		note ? line(note, "refused") : null,
 		quote(chosen.words),
@@ -1398,7 +1497,7 @@ async function change(act) {
 		tellSync();
 		return true;
 	} catch (error) {
-		showBar([line(`Not kept: the iPad could not store it (${said(error)}). Nothing was changed.`, "refused")]);
+		showBar([line(`Not kept: ${HERE} could not store it (${said(error)}). Nothing was changed.`, "refused")]);
 		return false;
 	} finally {
 		busy = false;
@@ -1442,7 +1541,7 @@ async function make(tag) {
 	chosen = null;
 	window.getSelection()?.removeAllRanges();
 	repaint();
-	barAfter(mark, `Kept on this iPad under “${tag.name}”`, () => remove(mark.id));
+	barAfter(mark, `Kept on ${HERE} under “${tag.name}”`, () => remove(mark.id));
 }
 function barAfter(mark, what, undo) {
 	showBar([
@@ -1455,7 +1554,7 @@ const ownOf = (id) => own.find((o) => o.mark.id === id) ?? null;
 async function revise(id, to, what) {
 	const before = ownOf(id)?.mark;
 	if (!before) return;
-	if (!await change(() => changeOwn(id, (m) => changeMark(m, "ipad", to, now())))) return;
+	if (!await change(() => changeOwn(id, (m) => changeMark(m, "reader", to, now())))) return;
 	repaint();
 	const after = ownOf(id)?.mark;
 	if (after) barAfter(after, what, () => revise(id, {
@@ -1468,7 +1567,7 @@ const remove = (id) => revise(id, { gone: true }, "Removed. It can be brought ba
 function whereItIs(o) {
 	if (o.laptop?.state === "listed" && onLaptop(o)) return "The laptop has it but could not place it";
 	if (onLaptop(o)) return "On the laptop too";
-	return hasLeft(o) ? "Sent; the laptop takes it in when Annota is open there" : "Only on this iPad so far";
+	return hasLeft(o) ? "Sent; the laptop takes it in when Annota is open there" : `Only on ${HERE} so far`;
 }
 function barForOwn(id) {
 	const found = ownOf(id);
@@ -1490,7 +1589,9 @@ function barForOwn(id) {
 	]);
 }
 function barForLaptop(mark) {
-	showBar([el("p", { className: "bar-note bar-plain" }, [dot(mark.color), ` ${tagOf(mark.tagId)?.name ?? "No tag"}. On the laptop: change it there.`]), mark.note ? el("p", {
+	const { from } = mark;
+	const where = !from ? "On the laptop: change it there" : from.kind === KIND ? `Made on another ${KIND}, or here before the app was installed again. Change it on the laptop` : `Made on the ${from.kind}. Change it there or on the laptop`;
+	showBar([el("p", { className: "bar-note bar-plain" }, [dot(mark.color), ` ${tagOf(mark.tagId)?.name ?? "No tag"}. ${where}.`]), mark.note ? el("p", {
 		className: "bar-their-note",
 		text: mark.note
 	}) : null]);
@@ -1514,6 +1615,15 @@ function writeNote(id) {
 			text: box.value
 		}).catch(() => void 0), 400);
 	});
+	const keepNote = async () => {
+		await revise(id, { note: box.value.trim() }, box.value.trim() ? `Note kept on ${HERE}` : "The note was removed");
+		if (ownOf(id)?.mark.note.value === box.value.trim()) done();
+	};
+	leaveNote = async () => {
+		if (box.value.trim() !== found.mark.note.value) return keepNote();
+		done();
+		hideBar();
+	};
 	const done = () => {
 		window.clearTimeout(writing);
 		saveFact("unkeptNote", null).catch(() => void 0);
@@ -1521,16 +1631,34 @@ function writeNote(id) {
 	showBar([
 		quote(found.mark.place.words),
 		box,
-		buttons(button("Keep the note", "bar-button bar-main", () => void (async () => {
-			await revise(id, { note: box.value.trim() }, box.value.trim() ? "Note kept on this iPad" : "The note was removed");
-			if (ownOf(id)?.mark.note.value === box.value.trim()) done();
-		})()), button("Cancel", "bar-button", () => {
+		buttons(button("Keep the note", "bar-button bar-main", () => void keepNote().then(noteLeft)), button("Cancel", "bar-button", () => {
 			done();
 			barForOwn(id);
+			noteLeft();
 		}))
 	]);
+	enter({
+		at: "note",
+		key: open?.story.key ?? ""
+	});
 	box.focus();
 }
+const step = () => history.state ?? { at: "library" };
+function enter(to) {
+	if (step().at !== to.at) history.pushState(to, "");
+}
+let leaveNote = () => Promise.resolve();
+function noteLeft() {
+	if (step().at === "note" && !bar.querySelector(".note-box")) history.back();
+}
+window.addEventListener("popstate", () => void (async () => {
+	const now = step();
+	if (bar.querySelector(".note-box") && now.at !== "note") await leaveNote();
+	if (now.at === "library") await leaveStory();
+	else if (now.at === "check") await drawCheck();
+	else if (open?.story.key !== now.key) await openStory(now.key, null);
+})());
+const toLibrary = () => step().at === "library" ? void leaveStory() : history.go(step().at === "note" ? -2 : -1);
 const view = window.visualViewport;
 const lift = () => {
 	if (view) bar.style.bottom = `${Math.max(0, Math.round(window.innerHeight - view.height - view.offsetTop))}px`;
@@ -1539,6 +1667,16 @@ view?.addEventListener("resize", lift);
 view?.addEventListener("scroll", lift);
 let settle = 0;
 let onBar = false;
+function clearOfBar() {
+	const range = chosen && !onBar ? window.getSelection()?.rangeCount && window.getSelection().getRangeAt(0) : null;
+	if (!range) return;
+	const end = [...range.getClientRects()].at(-1)?.bottom ?? 0;
+	const edge = bar.getBoundingClientRect().top;
+	if (end > edge) window.scrollBy({
+		top: end - edge + 48,
+		behavior: "smooth"
+	});
+}
 document.addEventListener("selectionchange", () => {
 	window.clearTimeout(settle);
 	settle = window.setTimeout(() => {
@@ -1547,6 +1685,7 @@ document.addEventListener("selectionchange", () => {
 		if (now) {
 			chosen = now;
 			barForSelection();
+			settle = window.setTimeout(clearOfBar, 450);
 		} else if (chosen && !onBar) {
 			chosen = null;
 			hideBar();
@@ -1619,21 +1758,25 @@ document.addEventListener("visibilitychange", () => {
 });
 async function openStory(key, at) {
 	const book = shelf?.books.find((b) => b.stories.some((s) => s.key === key));
-	const story$1 = await story(key);
-	if (!book || !story$1) return drawFront("That story is not in this library.");
+	const story$2 = await story(key);
+	if (!book || !story$2) return drawFront("That story is not in this library.");
+	enter({
+		at: "story",
+		key
+	});
 	open = {
-		story: story$1,
+		story: story$2,
 		book,
-		raw: rawOffsets(story$1),
+		raw: rawOffsets(story$2),
 		numbers: /* @__PURE__ */ new Map()
 	};
 	chosen = null;
 	hideBar();
 	render(top, [
-		button("‹ Library", "top-back", () => void leaveStory()),
+		button("‹ Library", "top-back", toLibrary),
 		el("span", {
 			className: "top-title",
-			text: story$1.title
+			text: story$2.title
 		}),
 		el("span", {
 			className: "sync-line top-sync",
@@ -1653,8 +1796,8 @@ async function leaveStory() {
 }
 function syncWords() {
 	const waiting = own.filter((o) => !hasLeft(o)).length;
-	if (!keeper) return waiting ? `${waiting} only on this iPad` : "";
-	if (keeper.trouble?.kind === "token") return `${waiting ? `${waiting} waiting. ` : ""}GitHub no longer accepts the token. On the laptop, choose Status, then “iPad…”, and paste a new one. Then open the newest library file here.`;
+	if (!keeper) return waiting ? `${waiting} only on ${HERE}` : "";
+	if (keeper.trouble?.kind === "token") return `${waiting ? `${waiting} waiting. ` : ""}GitHub no longer accepts the token. On the laptop, choose Status, then “iPad and phone…”, and paste a new one. Then open the newest library file here.`;
 	if (keeper.trouble && keeper.trouble.kind !== "offline" && keeper.trouble.kind !== "limit") return waiting ? `${waiting} waiting. ${keeper.trouble.message}` : keeper.trouble.message;
 	if (waiting) return `${waiting} waiting`;
 	return keeper.wentWell === null && keeper.trouble === null ? "" : "Synced";
@@ -1694,7 +1837,7 @@ async function openLibrary(file) {
 		shelf = await shelf$1() ?? null;
 		await connect();
 		keeper?.now();
-		await drawFront(library.sync ? "The library is on this iPad now." : "The library is on this iPad now. On the laptop the iPad is not connected yet, so marks stay on this iPad for now.");
+		await drawFront(library.sync ? `The library is on ${HERE} now.` : `The library is on ${HERE} now. The laptop has not been connected yet, so marks stay on ${HERE} for now.`);
 	} catch (error) {
 		const kept = shelf ? " The library you had is unchanged." : "";
 		await drawFront((error instanceof NotOpened ? error.message : `The library file could not be opened (${said(error)}).`) + kept);
@@ -1738,7 +1881,7 @@ function removedMarks() {
 			].filter(Boolean).join(" · ")
 		}),
 		button("Bring it back", "front-link", () => void (async () => {
-			if (await change(() => changeOwn(mark.id, (m) => changeMark(m, "ipad", { gone: false }, now())))) await drawFront("The mark is back.");
+			if (await change(() => changeOwn(mark.id, (m) => changeMark(m, "reader", { gone: false }, now())))) await drawFront("The mark is back.");
 		})())
 	])));
 	fill();
@@ -1751,7 +1894,7 @@ function unplacedLine() {
 	const count = own.filter((o) => !o.mark.gone.value && o.laptop?.state === "listed").length;
 	return count ? el("p", {
 		className: "front-small",
-		text: `${n(count, "mark", "marks")} could not be placed on the laptop. See Status, “iPad…” there.`
+		text: `${n(count, "mark", "marks")} could not be placed on the laptop. See Status, “iPad and phone…” there.`
 	}) : null;
 }
 const openBooks = /* @__PURE__ */ new Set();
@@ -1779,7 +1922,7 @@ async function drawFront(note) {
 			...parts,
 			el("p", {
 				className: "front-line",
-				text: "There is no library on this iPad yet. Open the file “Annota library.annota” from the Annota Reader folder in your Google Drive."
+				text: `There is no library on ${HERE} yet. ${FIND_FILE}`
 			}),
 			picker("Open the library file", "front-button front-main"),
 			el("p", {
@@ -1793,9 +1936,9 @@ async function drawFront(note) {
 	const held = shelf;
 	const place = await fact("place");
 	const from = place && held.books.find((b) => b.stories.some((s) => s.key === place.key));
-	const story$2 = from?.stories.find((s) => s.key === place.key);
-	if (from && story$2) {
-		const whole = await story(story$2.key);
+	const story$1 = from?.stories.find((s) => s.key === place.key);
+	if (from && story$1) {
+		const whole = await story(story$1.key);
 		const at = whole ? pageAt(whole, place.at) : null;
 		parts.push(el("button", {
 			className: "front-continue",
@@ -1808,11 +1951,11 @@ async function drawFront(note) {
 			}),
 			el("span", {
 				className: "front-story",
-				text: story$2.title
+				text: story$1.title
 			}),
 			el("span", {
 				className: "front-small",
-				text: [from.title === story$2.title ? null : from.title, at ? `p. ${at}` : null].filter(Boolean).join(" · ")
+				text: [from.title === story$1.title ? null : from.title, at ? `p. ${at}` : null].filter(Boolean).join(" · ")
 			})
 		]));
 	}
@@ -1843,7 +1986,7 @@ async function drawFront(note) {
 		button("Check this app", "front-link", () => void drawCheck()),
 		el("p", {
 			className: "front-small",
-			text: "Deleting this app’s icon also deletes marks that are still waiting."
+			text: DANGER
 		})
 	]));
 	render(page, parts);
@@ -1888,15 +2031,16 @@ async function keepApp() {
 }
 window.addEventListener("online", () => void keepApp());
 async function drawCheck() {
+	enter({ at: "check" });
 	render(page, message("Checking…"));
 	const facts = await check();
 	const who = {
 		kept: "the copy kept here",
-		short: "Safari’s ten-minute copy",
+		short: "the browser’s ten-minute copy",
 		internet: "the internet"
 	};
 	render(page, [
-		button("‹ Library", "front-link", () => void drawFront()),
+		button("‹ Library", "front-link", toLibrary),
 		el("h1", {
 			className: "front-title",
 			text: "Check this app"
@@ -1931,16 +2075,13 @@ function askForHomeScreen() {
 			className: "front-line",
 			text: "Put this on your Home Screen, then open it from its icon:"
 		}),
-		el("ol", { className: "front-steps" }, [
-			el("li", { text: "Tap the Share button at the top of Safari: a square with an arrow pointing up." }),
-			el("li", { text: "Scroll down the list and tap “Add to Home Screen”, then “Add”." }),
-			el("li", { text: "Close Safari and tap the Annota Reader icon." })
-		])
+		el("ol", { className: "front-steps" }, INSTALL_STEPS.map((text) => el("li", { text })))
 	]);
 }
 async function begin() {
 	if (window.top !== window) return;
 	if (!(navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches)) return askForHomeScreen();
+	history.replaceState({ at: "library" }, "");
 	render(page, message("Opening…"));
 	try {
 		await bringForward();
@@ -1959,7 +2100,7 @@ async function begin() {
 			if (box) box.value = unkept.text;
 		}
 	} catch (error) {
-		render(page, message(`The iPad could not open what is stored for this app (${said(error)}). Close the app fully and open it again.`, "error"));
+		render(page, message(`What is stored for this app could not be opened (${said(error)}). Close the app fully and open it again.`, "error"));
 	}
 	navigator.storage?.persist?.().catch(() => false);
 	await keepApp();
