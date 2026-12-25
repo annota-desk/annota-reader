@@ -1,0 +1,114 @@
+/* Annota Reader, written for Safari 17. The reading rules are the desktop's own, at 19px. */
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/literata-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: block; src: url('fonts/literata-latin-400-italic.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/literata-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/literata-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; font-style: italic; font-weight: 400; font-display: block; src: url('fonts/literata-latin-ext-400-italic.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 600; font-display: block; src: url('fonts/literata-latin-ext-600-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: light;
+  --paper: #f7f6f3;
+  --surface: #ffffff;
+  --ink: #1c1b19;
+  --ink-soft: #5c584f;
+  --ink-faint: #6e6a62;
+  --rule: #e3e0d8;
+  --accent: #6b5b3e;
+  --error: #8c2f2f;
+  --success: #2d6a4f;
+  --highlight-bg: #f3e6bd;
+  --read-size: 19px;
+  --read-leading: 1.7;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font-family: 'Literata', Georgia, serif; touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+.page { max-width: 700px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 48px 240px; }
+
+.reading-title { margin: 0 0 4px; font-size: calc(var(--read-size) * 1.3); font-weight: 600; }
+.reading-byline { margin: 0 0 2px; font-style: italic; color: var(--ink-soft); }
+.reading-meta { margin: 0 0 20px; font-size: 13px; color: var(--ink-faint); }
+.reading-text { font-size: var(--read-size); line-height: var(--read-leading); }
+.reading-text p { position: relative; margin: 0 0 1em; text-indent: 1.5em; text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+.reading-text p:first-child { text-indent: 0; }
+
+.reading-page-head { -webkit-user-select: none; user-select: none; }
+.reading-page-head::before {
+  content: attr(data-page);
+  position: absolute; left: -40px; width: 32px;
+  text-align: right; text-indent: 0;
+  font-size: 12px; font-style: normal; font-weight: 400; font-variant-numeric: tabular-nums; line-height: 1;
+  margin-top: calc(var(--read-size) * 1.03 - 7px);
+  color: var(--ink-faint);
+}
+.reading-page-note { display: inline-block; width: 100%; margin-top: 0.45em; text-indent: 0; }
+.reading-page-note::before { content: attr(data-head); position: static; width: auto; text-align: left; font-size: 0.8em; line-height: 1.45; color: var(--ink-soft); }
+
+.highlight-mark { background: var(--highlight-bg); color: inherit; border-radius: 2px; }
+
+.notice { margin: 40px 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+.notice-error { color: var(--error); }
+
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--rule);
+  box-shadow: 0 -4px 18px rgba(28, 27, 25, 0.12);
+  font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.4;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+.bar > * { max-width: 760px; margin: 0 auto; }
+.bar-words { color: var(--ink-faint); padding-bottom: 10px; }
+.bar-quote { font-family: 'Literata', Georgia, serif; color: var(--ink); }
+.bar-note { padding-bottom: 8px; }
+.bar-saved { color: var(--success); }
+.bar-refused { color: var(--error); }
+.bar-busy { color: var(--ink-soft); }
+.bar-tags { display: flex; flex-wrap: wrap; gap: 8px; max-height: 164px; overflow-y: auto; }
+.bar-tag {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--rule); border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit;
+}
+.bar-tag:active { border-color: var(--accent); }
+.bar-tag:disabled { color: var(--ink-faint); }
+.tag-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-faint); flex: none; }
+
+.bar-plain { color: var(--ink-soft); }
+.bar-plain .tag-dot { display: inline-block; margin-right: 4px; }
+.bar-their-note { padding: 0 0 10px; color: var(--ink); white-space: pre-wrap; max-height: 30vh; overflow-y: auto; }
+.bar-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.bar-button { min-height: 44px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit; }
+.bar-button:active { border-color: var(--accent); }
+.bar-main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.note-box { display: block; width: 100%; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); font: 17px/1.5 -apple-system, 'Segoe UI', sans-serif; resize: none; -webkit-user-select: text; user-select: text; }
+
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top) 12px 0; min-height: 48px; background: var(--paper); border-bottom: 1px solid var(--rule); font: 16px -apple-system, 'Segoe UI', sans-serif; -webkit-user-select: none; user-select: none; }
+.top-back { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--accent); font: inherit; }
+.top-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; padding-right: 90px; color: var(--ink-soft); }
+
+.front-title { margin: 12px 0 20px; font-size: 30px; font-weight: 600; }
+.front-note { margin: 0 0 18px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); font-size: 17px; line-height: 1.5; }
+.front-line { margin: 0 0 12px; font-size: 17px; line-height: 1.5; }
+.front-strong { font-weight: 600; }
+.front-small { display: block; font-family: -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; color: var(--ink-faint); }
+.front-steps { font-size: 18px; line-height: 1.6; }
+.front-steps li { margin-bottom: 10px; }
+.front-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin: 4px 0 14px; padding: 0 22px; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 17px -apple-system, 'Segoe UI', sans-serif; }
+.front-main { background: var(--accent); border-color: var(--accent); color: #fff; }
+.front-link { min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 600; }
+.file-label { position: relative; overflow: hidden; }
+.file-input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 20px; }
+.front-continue { display: block; width: 100%; margin: 0 0 20px; padding: 16px 18px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; }
+.front-story { display: block; margin: 2px 0; font-size: 22px; font-weight: 600; }
+.front-waiting { margin-bottom: 8px; }
+.front-group { margin: 26px 0 6px; font-size: 20px; font-weight: 600; }
+.front-entry { border-bottom: 1px solid var(--rule); }
+.front-book, .front-row { display: block; width: 100%; min-height: 48px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+.front-book { padding: 12px 0; }
+.front-book-title { display: block; font-size: 18px; line-height: 1.4; }
+.front-row { padding: 10px 0 10px 24px; font-size: 17px; border-top: 1px solid var(--rule); }
+.front-foot { margin-top: 32px; }
