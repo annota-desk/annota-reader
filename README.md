@@ -6,4 +6,4 @@ It speaks to one address, api.github.com, and only when the library file you ope
 
 The whole app is one page, `index.html`; `sw.js` holds the same page again, for opening without the internet.
 
-The typeface is Literata, under the SIL Open Font License (fonts/LICENSE-Literata.txt).
+The typefaces are Literata and Atkinson Hyperlegible, both under the SIL Open Font License (in fonts/).
