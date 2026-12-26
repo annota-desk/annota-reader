@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-version="58e985606346">
+<html lang="en" data-version="37603838f110">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KXK4ePKSADbSfAigoM8qI5DgbRP2gYXiseeOqnNjxrk=' 'sha256-lDKP39rI5T6JhOHqNI39X1EXiKYIeIawsB28rCxCbjw='; style-src 'sha256-lJvAyX95oD2oAkHtvdiVzvSla1WvTuhh++uMPd2+qS4='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KXK4ePKSADbSfAigoM8qI5DgbRP2gYXiseeOqnNjxrk=' 'sha256-Xmxlh1G4C7XbO6Gc0KM2PMTJprnXzP37uaFx2HHA7aQ='; style-src 'sha256-DjypOfidqNtf/g9ubqDFVvdfLg8sX/OQJSQBSMcDArk='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -303,9 +303,12 @@ body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action
   display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
   border: 1px solid var(--rule); border-radius: 22px; background: var(--paper); color: var(--ink); font: inherit;
 }
-.bar-tag:active { border-color: var(--accent); }
+.bar-tag:active, .bar-first { border-color: var(--accent); }
+.bar-first { font-weight: 600; }
 .bar-tag:disabled { color: var(--ink-faint); }
-.tag-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--ink-faint); flex: none; }
+
+.tag-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--highlight-bg); flex: none; }
+.tag-dot[data-color=''] { box-shadow: 0 0 0 1px var(--ink-faint); }
 
 .bar-plain { color: var(--ink-soft); }
 .bar-plain .tag-dot { display: inline-block; margin-right: 4px; }
@@ -2421,13 +2424,14 @@ const quote = (text) => el("p", { className: "bar-words" }, [el("span", {
 	text: `“${short(text)}”`
 }), ` ${words(text)}`]);
 const buttons = (...list) => el("div", { className: "bar-buttons" }, list);
-function tagButtons(act) {
+function tagButtons(without, act) {
 	const all = [...tags()].sort((a, b) => Number(b.id === lastTag) - Number(a.id === lastTag));
-	return el("div", { className: "bar-tags" }, all.length === 0 ? message("There are no tags in this library yet. Make one on the laptop.") : all.map((t) => el("button", {
-		className: "bar-tag",
+	const choice = (name, tag, className = "") => el("button", {
+		className: `bar-tag ${className}`,
 		attrs: { type: "button" },
-		onClick: () => act(t)
-	}, [dot(t.color), t.name])));
+		onClick: () => act(tag)
+	}, [dot(tag?.color ?? null), name]);
+	return el("div", { className: "bar-tags" }, [without ? choice(without, null, without === "Highlight" ? "bar-first" : "") : null, ...all.length === 0 ? [message("There are no tags in this library yet. Make one on the laptop.")] : all.map((t) => choice(t.name, t))]);
 }
 function barForSelection(note) {
 	if (!chosen) return hideBar();
@@ -2435,7 +2439,7 @@ function barForSelection(note) {
 	showBar([
 		note ? line(note, "refused") : null,
 		quote(chosen.words),
-		tagButtons((t) => void make(t))
+		tagButtons("Highlight", (t) => void make(t))
 	]);
 }
 async function change(act) {
@@ -2467,7 +2471,7 @@ async function make(tag) {
 			words: keeps,
 			differs: null
 		};
-		return barForSelection("Not kept yet: here Annota can keep only the words now shown. Choose the tag again to keep them.");
+		return barForSelection("Not kept yet: here Annota can keep only the words now shown. Tap “Highlight” or a tag again to keep them.");
 	}
 	const mark = newMark(crypto.randomUUID(), {
 		projectId: shelf.project.id,
@@ -2482,24 +2486,40 @@ async function make(tag) {
 		end: asked.end,
 		words: asked.words,
 		madeAt: new Date(now()).toISOString()
-	}, {
+	}, tag ? {
 		id: tag.id,
 		name: tag.name
-	}, "", now());
+	} : NO_TAG, "", now());
 	if (!await change(() => addMark(mark))) return;
-	lastTag = tag.id;
-	saveFact("lastTag", tag.id);
+	if (tag) {
+		lastTag = tag.id;
+		saveFact("lastTag", tag.id);
+	}
 	chosen = null;
 	open.found = null;
 	window.getSelection()?.removeAllRanges();
 	repaint();
-	barAfter(mark, `Kept on ${HERE} under “${tag.name}”`, () => remove(mark.id));
+	barAfter(mark, `Kept on ${HERE} ${tag ? `under “${tag.name}”` : "with no tag"}`, () => remove(mark.id));
+}
+const NO_TAG = {
+	id: null,
+	name: ""
+};
+const noteButton = ({ id, note }) => button(note.value ? "Change the note" : "Add a note", "bar-button", () => writeNote(id));
+function tagButton({ id, place, tag }) {
+	const none = tag.value.id === null;
+	const put = (t) => revise(id, { tag: t ? {
+		id: t.id,
+		name: t.name
+	} : NO_TAG }, t ? `Now under “${t.name}”` : "It has no tag now");
+	return button(none ? "Add a tag" : "Change the tag", "bar-button", () => showBar([quote(place.words), tagButtons(none ? null : "No tag", (t) => void put(t))]));
 }
 function barAfter(mark, what, undo) {
+	const there = !mark.gone.value;
 	showBar([
 		line(what, "saved"),
 		quote(mark.place.words),
-		buttons(mark.gone.value ? null : button(mark.note.value ? "Change the note" : "Add a note", "bar-button", () => writeNote(mark.id)), button("Undo", "bar-button", () => void undo()))
+		buttons(there ? noteButton(mark) : null, there && mark.tag.value.id === null ? tagButton(mark) : null, button("Undo", "bar-button", () => void undo()))
 	]);
 }
 const ownOf = (id) => own.find((o) => o.mark.id === id) ?? null;
@@ -2534,10 +2554,7 @@ function barForOwn(id) {
 			text: mark.note.value
 		}) : null,
 		found.laptop?.why && onLaptop(found) ? line(found.laptop.why, "plain") : null,
-		buttons(button(mark.note.value ? "Change the note" : "Add a note", "bar-button", () => writeNote(id)), button("Change the tag", "bar-button", () => showBar([quote(mark.place.words), tagButtons((t) => void revise(id, { tag: {
-			id: t.id,
-			name: t.name
-		} }, `Now under “${t.name}”`))])), button("Remove", "bar-button", () => void remove(id)))
+		buttons(noteButton(mark), tagButton(mark), button("Remove", "bar-button", () => void remove(id)))
 	]);
 }
 function barForLaptop(mark) {
