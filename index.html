@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-version="98135c15ab5c">
+<html lang="en" data-version="c736145b1935">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KXK4ePKSADbSfAigoM8qI5DgbRP2gYXiseeOqnNjxrk=' 'sha256-W9Oj7Et9Nkw5w0x1KyGy05BFcJKg58v/V5ssbXmw9po='; style-src 'sha256-BGIIOG1E90RL6WyUBwTl/iMq1KhK3GurlyaD1sA2q+E='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k988KyIMgqyzSRbnakXcSMLJMjYCXIJqcppqH8xazes=' 'sha256-sLiZH7bQ9EnQBDLSz+3RF/qZGKCK3lZE8cUH/QFxWDI='; style-src 'sha256-Ujr7orN8AU++x8H89oCWUUsUd7aZLVOt0jK5U6VnkkA='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -10,7 +10,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Annota Reader" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="theme-color" content="#f7f6f3" />
+    <meta name="theme-color" content="#e6decd" />
     <title>Annota Reader</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" href="icon-180.png" />
@@ -122,10 +122,10 @@
 	const themeOf = (look, deviceIsDark) => look.theme === "device" ? deviceIsDark ? "dark" : "light" : look.theme;
 	const KEPT_AS = "look";
 	const PAPER = {
-		light: "#f7f6f3",
-		sepia: "#f2e8d5",
-		dark: "#1c1a15",
-		dim: "#35322c"
+		light: "#e6decd",
+		sepia: "#dccdaf",
+		dark: "#100e0b",
+		dim: "#26231e"
 	};
 	const deviceDark = () => window.matchMedia("(prefers-color-scheme: dark)");
 	function keptLook() {
@@ -181,9 +181,18 @@
   --choice-ink: #17150f;
   --quiet-ink: #4a443a;
   --danger-ink: #a3211a;
-  --raise-a: #ffffff;
-  --raise-b: #efe7d8;
-  --raised-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(62, 48, 22, 0.34), 0 3px 8px rgba(62, 48, 22, 0.14);
+  --raise-a: #ecf3f5;
+  --raise-b: #c3d6dc;
+  --raised-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(28, 48, 56, 0.42), 0 3px 8px rgba(28, 48, 56, 0.18);
+  
+  --ground: #e6decd;
+  --sheet: #fffefb;
+  --sheet-back: #f4efe4;
+  --sheet-shadow: 0 1px 2px rgba(50, 38, 16, 0.24), 0 6px 18px rgba(50, 38, 16, 0.18);
+  --press-a: #b7cad0;
+  --press-b: #cddde1;
+  --press-shadow: inset 0 1px 3px rgba(28, 48, 56, 0.45);
+  --focus-line: #1d6480;
   --card: linear-gradient(#fffefb, #f7f2e7);
   --card-shadow: inset 0 1px 0 #ffffff, 0 -10px 34px rgba(50, 38, 16, 0.26);
   --card-line: rgba(62, 48, 22, 0.16);
@@ -214,9 +223,15 @@
   --choice-ink: #241a0e;
   --quiet-ink: #51432e;
   --danger-ink: #97201a;
-  --raise-a: #fffbf2;
-  --raise-b: #ebdcbf;
-  --raised-shadow: inset 0 1px 0 #fffdf7, 0 1px 2px rgba(74, 52, 18, 0.4), 0 3px 8px rgba(74, 52, 18, 0.16);
+  --raise-a: #ecefe8;
+  --raise-b: #c3cfc9;
+  --raised-shadow: inset 0 1px 0 #fffdf7, 0 1px 2px rgba(46, 48, 36, 0.45), 0 3px 8px rgba(46, 48, 36, 0.2);
+  --ground: #dccdaf;
+  --sheet: #f8efdd;
+  --sheet-back: #eee0c6;
+  --sheet-shadow: 0 1px 2px rgba(60, 42, 14, 0.3), 0 6px 18px rgba(60, 42, 14, 0.2);
+  --press-a: #b4c1ba;
+  --press-b: #cad5cf;
   --card: linear-gradient(#fdf6e8, #f3e6cd);
   --card-shadow: inset 0 1px 0 #fffdf7, 0 -10px 34px rgba(60, 42, 14, 0.3);
   --card-line: rgba(74, 52, 18, 0.2);
@@ -240,9 +255,17 @@
   --choice-ink: #fffaf0;
   --quiet-ink: #ddd5c4;
   --danger-ink: #ffb3a9;
-  --raise-a: #4d473b;
-  --raise-b: #383328;
-  --raised-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.2), 0 1px 2px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --raise-a: #43545b;
+  --raise-b: #2f3f46;
+  --raised-shadow: inset 0 1px 0 rgba(226, 242, 248, 0.24), 0 1px 2px rgba(0, 0, 0, 0.7), 0 3px 8px rgba(0, 0, 0, 0.4);
+  --ground: #100e0b;
+  --sheet: #27231c;
+  --sheet-back: #1b1813;
+  --sheet-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.09), 0 1px 3px rgba(0, 0, 0, 0.7), 0 8px 22px rgba(0, 0, 0, 0.5);
+  --press-a: #1f2a2f;
+  --press-b: #2a373d;
+  --press-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.75);
+  --focus-line: #f0c765;
   --card: linear-gradient(#38332a, #2a261f);
   --card-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.16), 0 -12px 36px rgba(0, 0, 0, 0.6);
   --card-line: rgba(255, 246, 224, 0.18);
@@ -271,9 +294,17 @@
   --choice-ink: #fffaf0;
   --quiet-ink: #e6dfcf;
   --danger-ink: #ffd0c9;
-  --raise-a: #595347;
-  --raise-b: #4c463b;
-  --raised-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.2), 0 1px 2px rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.35);
+  --raise-a: #56676d;
+  --raise-b: #445359;
+  --raised-shadow: inset 0 1px 0 rgba(226, 242, 248, 0.24), 0 1px 2px rgba(0, 0, 0, 0.7), 0 3px 8px rgba(0, 0, 0, 0.4);
+  --ground: #26231e;
+  --sheet: #3b372f;
+  --sheet-back: #302c26;
+  --sheet-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.08), 0 1px 3px rgba(0, 0, 0, 0.55), 0 8px 22px rgba(0, 0, 0, 0.35);
+  --press-a: #323d42;
+  --press-b: #3c494e;
+  --press-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.6);
+  --focus-line: #f0c765;
   --card: linear-gradient(#4d483e, #403b32);
   --card-shadow: inset 0 1px 0 rgba(255, 246, 224, 0.16), 0 -12px 36px rgba(0, 0, 0, 0.6);
   --card-line: rgba(255, 246, 224, 0.18);
@@ -302,7 +333,7 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--paper); overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--ground); overscroll-behavior-y: contain; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action: manipulation; }
 [hidden] { display: none !important; }
 
@@ -316,6 +347,34 @@ body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action
 .reading-text p:first-child { text-indent: 0; }
 
 .reading-page-head { -webkit-user-select: none; user-select: none; }
+
+
+.page:has(.reading-text) { min-height: 100vh; background: var(--sheet); box-shadow: var(--sheet-shadow); }
+
+.reading-folded { display: none; }
+.reading-fold {
+  display: inline-flex; align-items: center; max-width: 100%; min-height: 44px; margin: 0 8px 10px 0; padding: 6px 15px 6px 12px;
+  border: 0; border-radius: 12px; background: linear-gradient(var(--raise-a), var(--raise-b)); box-shadow: var(--raised-shadow); color: var(--choice-ink);
+  font: 600 15px/1.3 -apple-system, 'Segoe UI', sans-serif; text-align: left; text-indent: 0; -webkit-user-select: none; user-select: none;
+}
+.reading-fold::before { content: '▸\2002' attr(data-name); }
+.reading-fold[aria-expanded='true']::before { content: '▾\2002' attr(data-name); }
+.reading-fold::after { content: attr(data-more); margin-left: 9px; font-size: 13px; font-weight: 400; color: var(--quiet-ink); }
+.reading-fold[aria-expanded='true'] { display: flex; width: fit-content; background: linear-gradient(var(--press-a), var(--press-b)); box-shadow: var(--press-shadow); }
+.reading-fold + p:not(.reading-part), .reading-part.reading-folded + p:not(.reading-part) { margin-top: 16px; }
+.reading-text > p.reading-part { margin: 0; padding: 0 14px 0.7em; font-size: 0.92em; text-indent: 0; color: var(--ink-soft); background: var(--sheet-back); }
+.reading-text > .reading-fold + p.reading-part { padding-top: 0.7em; border-radius: 10px 10px 0 0; }
+p.reading-part:not(.reading-folded) + :not(p.reading-part) { margin-top: 16px; }
+span.reading-part, span.reading-note { color: var(--ink-soft); background: var(--sheet-back); }
+span.reading-note { font-size: 0.88em; }
+p > .reading-part-fold { display: flex; width: fit-content; margin: 12px 0 10px; }
+.reading-note-fold { min-height: 32px; margin: 0 8px 0 0; padding: 2px 11px 2px 8px; border-radius: 9px; font-size: 14px; vertical-align: middle; }
+.reading-note-fold::after { content: none; }
+.reading-note-fold[aria-expanded='true'] { display: inline-flex; }
+.reading-text > p.reading-heading { margin: 2em 0 0.9em; font-size: 1.16em; font-weight: 600; text-indent: 0; }
+.reading-text > p.reading-heading + p { text-indent: 0; }
+.reading-stray-head { font-size: 0.7em; letter-spacing: 0.03em; color: var(--ink-faint); }
+.reading-text > p.reading-stray-head { margin-bottom: 0.6em; text-indent: 0; }
 .reading-page-head::before {
   content: attr(data-page);
   position: absolute; left: -40px; width: 32px;
@@ -328,6 +387,8 @@ body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action
 .reading-page-note::before { content: attr(data-head); position: static; width: auto; text-align: left; font-size: 0.8em; line-height: 1.45; color: var(--ink-soft); }
 
 .highlight-mark { background: var(--highlight-bg); color: var(--mark-ink); border-radius: 3px; }
+
+.highlight-mark-selected { box-shadow: inset 0 -0.17em 0 var(--focus-line); }
 
 .notice { margin: 40px 0; font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
 .notice-error { color: var(--error); }
@@ -378,15 +439,15 @@ body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action
 .bar-main, .front-main { background: var(--point); color: var(--point-ink); }
 .note-box { display: block; width: 100%; margin-bottom: 10px; padding: 10px 12px; border: 1px solid var(--card-line); border-radius: 10px; background: var(--paper); color: var(--ink); font: 17px/1.5 -apple-system, 'Segoe UI', sans-serif; resize: none; -webkit-user-select: text; user-select: text; }
 
-.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top) 12px 0; min-height: 48px; background: var(--paper); border-bottom: 1px solid var(--rule); font: 16px -apple-system, 'Segoe UI', sans-serif; -webkit-user-select: none; user-select: none; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top) 12px 0; min-height: 48px; background: var(--ground); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14); font: 16px -apple-system, 'Segoe UI', sans-serif; -webkit-user-select: none; user-select: none; }
 .top-back { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--accent); font: inherit; }
 .top-title { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; color: var(--ink-soft); }
 .top-sync { min-width: 74px; max-width: 40%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; font-size: 13px; color: var(--ink-faint); }
 
 
-:root[data-pages='turn'] .top::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 13px; border-top: 1px solid var(--rule); background: var(--paper); }
+:root[data-pages='turn'] .top::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 13px; background: linear-gradient(var(--sheet), var(--sheet)) center / min(100%, var(--column)) 100% no-repeat, var(--ground); }
 :root[data-pages='turn'] .page:has(.reading-text) { padding-bottom: 100vh; }
-.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; height: calc(12px + env(safe-area-inset-bottom)); background: var(--paper); }
+.foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; height: calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(var(--sheet), var(--sheet)) center / min(100%, var(--column)) 100% no-repeat, var(--ground); }
 
 .front-title { margin: 12px 0 20px; font-size: 30px; font-weight: 600; }
 .front-note { margin: 0 0 18px; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); font-size: 17px; line-height: 1.5; }
@@ -420,6 +481,10 @@ body { margin: 0; color: var(--ink); font-family: var(--read-font); touch-action
 .front-book-title { display: block; font-size: 18px; font-weight: 600; line-height: 1.4; }
 .front-row { padding: 10px 0 10px 24px; font-size: 17px; border-top: 1px solid var(--rule); }
 .front-foot { margin-top: 32px; }
+
+.front-entry:has(> .front-book[aria-expanded='true']), :has(> .tag-head[aria-expanded='true']), :has(> .claim-head[aria-expanded='true']) {
+  margin: 10px -14px 14px; padding: 0 14px 6px; border-bottom: 0; border-radius: 12px; background: var(--sheet); box-shadow: var(--sheet-shadow);
+}
 
 
 .front-doors { display: flex; gap: 10px; margin: 0 0 8px; }
@@ -492,7 +557,7 @@ body:has(.note-box) .aa-button { visibility: hidden; }
   :root[data-margins='narrow'] .page { padding-left: 36px; padding-right: 8px; }
   :root[data-margins='wide'] .page { padding-left: 46px; padding-right: 30px; }
   :root .page:not(:has(.reading-text)) { padding-left: 18px; padding-right: 18px; }
-  .reading-text p { text-indent: 1.2em; }
+  .reading-text p:not(.reading-part, .reading-heading, .reading-heading + p, .reading-stray-head) { text-indent: 1.2em; }
   .reading-page-head::before { left: -36px; width: 28px; font-size: 11.5px; }
   .bar { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
   .bar-tag, .bar-button { min-height: 48px; }
@@ -806,6 +871,439 @@ function insertAtTextOffset(paragraph, offset, node) {
 	}
 	paragraph.append(node);
 }
+function setSelectedHighlightMark(container, highlightId) {
+	for (const mark of container.querySelectorAll(".highlight-mark")) {
+		const isSelected = highlightId != null && Number(mark.dataset.highlightId) === highlightId;
+		mark.classList.toggle("highlight-mark-selected", isSelected);
+	}
+}
+const lettersOf = (s) => s.replace(/[^\p{L}]/gu, "").toLowerCase();
+const wordsIn = (s) => s.match(/\p{L}{2,}/gu)?.length ?? 0;
+const sentencesIn = (s) => s.match(/\p{Ll}{2,}[.?!][”’"']?\s+[“‘"']?\p{Lu}/gu)?.length ?? 0;
+const FOLDED = [
+	[/^(tableof)?contents$/, "Contents"],
+	[/^acknowledge?ments?$/, "Acknowledgments"],
+	[/^(series|general)editors?preface$/, "Series editor’s preface"],
+	[/^(listof)?abbreviations$/, "Abbreviations"],
+	[/^(listof)?(illustrations|figures|tables|maps|plates)$/, "List of illustrations"],
+	[/^((notes?on)?(the)?|listof)contributors?$/, "Contributors"],
+	[/^(aboutthe|noteonthe)authors?$/, "About the author"],
+	[/^(copyright|permissions)$/, "Publication details"],
+	[/^glossary$/, "Glossary"],
+	[/^(suggestionsfor)?furtherreading$/, "Further reading"],
+	[/^(select(ed)?)?bibliography$/, "Bibliography"],
+	[/^(references(cited)?|literaturecited)$/, "References"],
+	[/^works(cited|consulted)$/, "Works cited"],
+	[/^(end)?notes$/, "Notes"],
+	[/^((general|subject)index|indexofnames|index)$/, "Index"],
+	[/^disclosurestatement$/, "Disclosure statement"],
+	[/^funding$/, "Funding"]
+];
+const LISTS = /* @__PURE__ */ new Set([
+	"Bibliography",
+	"References",
+	"Works cited",
+	"Notes",
+	"Index"
+]);
+const OPEN = /^(preface|foreword|introduction|prologue|conclusions?|afterword|epilogue|postscript|abstract|descriptivenote|(chapter|part)[ivxlc]*|(chapter|part)(one|two|three|four|five|six|seven|eight|nine|ten))$/;
+const nameOf = (key) => FOLDED.find(([shape]) => shape.test(key))?.[1] ?? null;
+const SAYS = [
+	[
+		/^(also by|by the same author|other (books|works) by)\b/i,
+		1,
+		"Also by this author"
+	],
+	[
+		/\bISSN\b|to cite this article|terms (&|and) conditions of access|submit your article|view crossmark|journal homepage|published online:|stable url/gi,
+		1,
+		"About this article"
+	],
+	[
+		/series editor\b|(also available )?in this series\b|is an? [\p{L} ]*series of\b/giu,
+		2,
+		"About the series"
+	],
+	[
+		/first published|all rights reserved|reprinted|\bisbn\b|printed (in|and bound)|library of congress|british library|catalogu?ing in publication|©|published by|\bp\. cm\.|includes bibliographical references|no part of this (book|publication)/gi,
+		2,
+		"Publication details"
+	]
+];
+const saysOf = (text) => SAYS.find(([mark, least]) => (text.match(mark)?.length ?? 0) >= least)?.[2] ?? null;
+const readsAsContents = (text) => /([.•·]\s*){5}/.test(text) || (text.match(/(?<!\p{L})[\dxvi]{1,4}(?!\p{L})/gu)?.length ?? 0) >= 2 && sentencesIn(text) <= 1;
+function contentsEnd(text) {
+	let end = -1;
+	for (const row of text.matchAll(/[.…·•]{3,}[\s.…·•]*[\divxlc]{1,4}(?![\p{L}\d])/gu)) end = row.index + row[0].length;
+	return end;
+}
+const readsAsSource = (text) => /\b(1[5-9]|20)\d\d\b/.test(text) && /\bpp?\.|\bed(s|n)?\b|press|university|verlag|vol\.|:\s*\p{Lu}|“|‘/iu.test(text);
+const readsAsIndex = (text) => (text.match(/,?\s\d{1,3}([–-]\d{1,3})?(?=[,;.\s]|$)/g)?.length ?? 0) >= Math.max(1, wordsIn(text) / 14);
+const readsAsList = (name, text) => name === "Index" ? readsAsIndex(text) : name === "Notes" ? readsAsSource(text) || /^\W*\d{1,3}\W/.test(text) : readsAsSource(text) || text.length < 90;
+function paragraphsOf$1(text) {
+	const out = [];
+	let start = 0;
+	for (const p of text.split("\n\n")) {
+		if (p.trim() !== "") out.push({
+			start,
+			end: start + p.length,
+			text: p,
+			key: p.length <= 90 ? lettersOf(p) : ""
+		});
+		start += p.length + 2;
+	}
+	return out;
+}
+function partsOf(text) {
+	const paragraphs = paragraphsOf$1(text);
+	const found = {
+		parts: [],
+		headings: [],
+		heads: [],
+		notes: []
+	};
+	if (paragraphs.length < 4) return found;
+	const size = text.length;
+	const taken = new Array(paragraphs.length).fill(null);
+	const titled = (p) => {
+		if (nameOf(p.key)) return nameOf(p.key);
+		const first = /^(CONTENTS|ACKNOWLEDGE?MENTS|GLOSSARY|BIBLIOGRAPHY|REFERENCES|WORKS CITED|NOTES|INDEX)\s+\S/.exec(p.text)?.[1];
+		return first ? nameOf(lettersOf(first)) : null;
+	};
+	let listed = "";
+	const contents = paragraphs.findIndex((p) => titled(p) === "Contents" && p.start < size * .15);
+	let contentsParagraphs = -1;
+	let runsInto = null;
+	if (contents >= 0) {
+		let i = contents + (paragraphs[contents].key ? 1 : 0);
+		for (; i < paragraphs.length; i++) {
+			const p = paragraphs[i];
+			const rows = contentsEnd(p.text);
+			if (rows >= 0 && p.text.length - rows > 60 && sentencesIn(p.text.slice(rows)) > 0) {
+				runsInto = {
+					at: i,
+					end: p.start + rows
+				};
+				listed += ` ${p.text.slice(0, rows)}`;
+				break;
+			}
+			if (rows < 0 && !readsAsContents(p.text)) break;
+			listed += ` ${p.text}`;
+		}
+		contentsParagraphs = i;
+		if (i === contents + 1 && !runsInto && paragraphs[contents].key) contentsParagraphs = -1;
+	}
+	const listedKey = lettersOf(listed);
+	const heading = (p, i) => p.key !== "" && i >= contentsParagraphs && /^[\p{Lu}\d“‘"']/u.test(p.text) && !/[.,;]$/.test(p.text) && nameOf(p.key) === null && (OPEN.test(p.key) || p.key.length >= 5 && listedKey.includes(p.key) && wordsIn(p.text) <= 12);
+	if (contents >= 0 && contentsParagraphs > 0) for (let i = contents; i < contentsParagraphs; i++) taken[i] = "Contents";
+	const ends = (from) => {
+		let i = from;
+		while (i < paragraphs.length && !heading(paragraphs[i], i) && (titled(paragraphs[i]) === null || titled(paragraphs[i]) === titled(paragraphs[from - 1])) && taken[i] === null) i++;
+		return i;
+	};
+	for (let i = 0; i < paragraphs.length; i++) {
+		const name = taken[i] === null ? titled(paragraphs[i]) : null;
+		if (name === null || name === "Contents") continue;
+		const end = ends(i + 1);
+		const inside = paragraphs.slice(paragraphs[i].key ? i + 1 : i, end);
+		const last = end === paragraphs.length;
+		if (inside.length === 0) continue;
+		if (LISTS.has(name)) {
+			if (inside.filter((p) => readsAsList(name, p.text)).length < inside.length / 2) continue;
+		} else if (last ? paragraphs[i].start < size * .6 : paragraphs[end - 1].end - paragraphs[i].start > Math.max(12e3, size * .06)) continue;
+		for (let k = i; k < end; k++) taken[k] = name;
+		if (name === "Index") for (let k = i - 1; k > 0 && readsAsIndex(paragraphs[k].text) && !readsAsSource(paragraphs[k].text) && titled(paragraphs[k]) === null; k--) taken[k] = name;
+		i = end - 1;
+	}
+	const front = paragraphs.findIndex((p, i) => heading(p, i));
+	const reach = front > 0 ? front : paragraphs.length;
+	let lastFront = -1;
+	const says = paragraphs.map((p, i) => i < reach && p.start < size * .15 ? saysOf(p.text) : null);
+	for (let i = 0; i < reach && paragraphs[i].start < size * .15; i++) if (says[i] || taken[i] !== null && !LISTS.has(taken[i])) lastFront = i;
+	if (runsInto) lastFront = Math.max(lastFront, runsInto.at - 1);
+	else if (front > 0 && lastFront >= 0 && front - lastFront <= 4 && paragraphs.slice(lastFront + 1, front).every((p) => p.text.length < 60)) lastFront = front - 1;
+	const own = /* @__PURE__ */ new Set();
+	for (let i = 0; i <= lastFront; i++) {
+		if (taken[i] !== null) continue;
+		const p = paragraphs[i];
+		const before = i > 0 ? taken[i - 1] : null;
+		own.add(i);
+		if (says[i]) taken[i] = says[i];
+		else if (/^(for|to)$/i.test(p.text.trim()) || /^(for|to)\s+\p{Lu}/iu.test(p.text) && p.text.length < 60 || before === "Dedication" && p.text.length < 60 && /^(for|to)$/i.test(paragraphs[i - 1].text.trim())) taken[i] = "Dedication";
+		else taken[i] = wordsIn(p.text) >= 40 && sentencesIn(p.text) >= 1 ? "About this book" : "Title page";
+	}
+	for (let i = 1; i < lastFront; i++) if (taken[i] === "Title page" && taken[i - 1] === "About this article") taken[i] = "About this article";
+	const seen = /* @__PURE__ */ new Set();
+	const again = [];
+	for (let i = 0; i < paragraphs.length; i++) {
+		const p = paragraphs[i];
+		const name = taken[i];
+		if (name === null || name === void 0) {
+			if (heading(p, i)) (seen.has(p.key) ? again : found.headings).push({
+				start: p.start,
+				end: p.end
+			});
+			if (p.key) seen.add(p.key);
+			continue;
+		}
+		const last = found.parts[found.parts.length - 1];
+		if (last && last.name === name && i > 0 && taken[i - 1] === name) last.end = p.end;
+		else found.parts.push({
+			start: p.start,
+			end: p.end,
+			name,
+			named: own.has(i) ? "annota" : "book"
+		});
+	}
+	if (runsInto) {
+		const p = paragraphs[runsInto.at];
+		const last = found.parts[found.parts.length - 1 - found.parts.slice().reverse().findIndex((x) => x.name === "Contents")];
+		if (last?.name === "Contents" && last.end < p.start) last.end = runsInto.end;
+		else found.parts.push({
+			start: p.start,
+			end: runsInto.end,
+			name: "Contents",
+			named: "book"
+		});
+	}
+	found.parts.push(...partsWithin(paragraphs, taken, size));
+	found.parts.sort((a, b) => a.start - b.start);
+	joinLists(found.parts);
+	const folded = (at) => found.parts.some((x) => at >= x.start && at < x.end);
+	if (found.parts.length === 0) return found;
+	const headed = (at) => found.headings.some((h) => h.start === at);
+	found.heads = [...again, ...strayHeads(paragraphs).filter((h) => !again.some((a) => a.start === h.start))].filter((h) => !folded(h.start) && !headed(h.start)).sort((a, b) => a.start - b.start);
+	found.notes = strayNotes(paragraphs).filter((n) => !folded(n.start));
+	return found;
+}
+function partsWithin(paragraphs, taken, size) {
+	const out = [];
+	for (const [i, p] of paragraphs.entries()) {
+		if (taken[i] !== null || p.start + p.text.length < size * .5 || p.key) continue;
+		const cuts = [];
+		for (const m of p.text.matchAll(/(?<=(?:^|[.?!”"’)\]])\s*)(Acknowledge?ments?|Disclosure statement|Funding|References|REFERENCES|Bibliography|BIBLIOGRAPHY|Works Cited|WORKS CITED|(?:Notes|NOTES)(?=\s+1\s))\s+(?=[\p{Lu}\d“])/gu)) cuts.push({
+			at: m.index,
+			name: nameOf(lettersOf(m[1]))
+		});
+		const after = (from) => p.text.slice(from) + " " + paragraphs.slice(i + 1, i + 6).map((x) => x.text).join(" ");
+		const kept = cuts.filter((c) => !LISTS.has(c.name) || (after(c.at).match(/\b(1[5-9]|20)\d\d\b/g)?.length ?? 0) >= 5);
+		if (kept.findIndex((c) => LISTS.has(c.name)) < 0) continue;
+		kept.forEach((c, k) => out.push({
+			start: p.start + c.at,
+			end: k + 1 < kept.length ? p.start + kept[k + 1].at : p.end,
+			name: c.name,
+			named: "book"
+		}));
+		const name = kept[kept.length - 1].name;
+		let k = i + 1;
+		let misses = 0;
+		let lastSource = i;
+		for (; k < paragraphs.length && taken[k] === null && misses < 4; k++) if (readsAsList(name, paragraphs[k].text)) {
+			misses = 0;
+			lastSource = k;
+		} else misses++;
+		if (lastSource > i) out[out.length - 1].end = paragraphs[lastSource === k - 1 || k === paragraphs.length ? Math.max(lastSource, k - 1) : lastSource].end;
+		const rest = paragraphs.slice(k);
+		if (name === "Notes" && rest.every((x, j) => taken[k + j] === null && !(x.key && /^\p{Lu}/u.test(x.text) && !/[.,;]$/.test(x.text)))) out[out.length - 1].end = paragraphs[paragraphs.length - 1].end;
+		break;
+	}
+	return out;
+}
+function joinLists(parts) {
+	for (let i = parts.length - 1; i > 0; i--) {
+		const a = parts[i - 1];
+		const b = parts[i];
+		if (a.name === b.name && b.start - a.end <= 2) {
+			a.end = b.end;
+			parts.splice(i, 1);
+		}
+	}
+}
+function strayHeads(paragraphs) {
+	const heads = [];
+	const opening = (text) => {
+		const all = [];
+		const words = [...text.slice(0, 90).matchAll(/\S+/g)];
+		for (let n = 2; n <= Math.min(9, words.length); n++) {
+			const end = words[n - 1].index + words[n - 1][0].length;
+			const said = text.slice(0, end);
+			const each = said.match(/\p{L}+/gu) ?? [];
+			if (each.length < 2 || !each.every((w) => /^\p{Lu}/u.test(w) || /^(of|and|the|in|on|to|a)$/.test(w))) break;
+			if (/[.,;:?!]/.test(said) || !/^\p{Lu}/u.test(said) || !/\p{Lu}/u.test(words[n - 1][0][0])) continue;
+			all.push(said);
+		}
+		return all;
+	};
+	const count = /* @__PURE__ */ new Map();
+	for (const p of paragraphs) for (const said of opening(p.text)) count.set(lettersOf(said), (count.get(lettersOf(said)) ?? 0) + 1);
+	for (const p of paragraphs) {
+		const best = opening(p.text).filter((said) => (count.get(lettersOf(said)) ?? 0) >= 4 && lettersOf(said).length >= 8).pop();
+		if (!best) continue;
+		const rest = p.text.slice(best.length).trimStart();
+		const caps = best === best.toUpperCase();
+		const before = paragraphs[paragraphs.indexOf(p) - 1]?.text.trimEnd() ?? "";
+		const more = caps ? /^(\s+[\p{Lu}\p{N}’'.-]*\p{Lu}{2}[\p{Lu}’'.-]*(?![\p{Ll}]))+/u.exec(p.text.slice(best.length))?.[0].length ?? 0 : 0;
+		if (rest === "" || caps || !/[.?!”"’:)]$/.test(before)) heads.push({
+			start: p.start,
+			end: p.start + best.length + more
+		});
+	}
+	return heads;
+}
+function strayNotes(paragraphs) {
+	const notes = [];
+	let last = 0;
+	for (let i = 0; i + 1 < paragraphs.length; i++) {
+		const number = /\p{L}\s(\d{1,2})$/u.exec(paragraphs[i].text)?.[1];
+		if (!number || Number(number) <= last || Number(number) > last + 12) continue;
+		const next = paragraphs[i + 1];
+		if (!/^[\p{Lu}‘“]/u.test(next.text)) continue;
+		const goesOn = /(?<=(?:\p{L}{4,}|[\d)”’])[.?!][”’]?)\s+(?=\p{Ll})/u.exec(next.text);
+		if (!goesOn || goesOn.index > 1200) continue;
+		last = Number(number);
+		notes.push({
+			start: next.start,
+			end: next.start + goesOn.index,
+			number
+		});
+	}
+	return notes;
+}
+const drawnIn = /* @__PURE__ */ new WeakMap();
+const FOLD_EVENT = "annota-fold";
+function sizeOf(text) {
+	const words = text.match(/\S+/g)?.length ?? 0;
+	if (words < 20) return `${words} ${words === 1 ? "word" : "words"}`;
+	const step = words < 200 ? 10 : words < 2e3 ? 50 : 500;
+	return `${(Math.round(words / step) * step).toLocaleString("en-GB")} words`;
+}
+function drawParts(container, text) {
+	const before = drawnIn.get(container);
+	const now = before?.text === text ? {
+		...before,
+		folds: []
+	} : {
+		text,
+		parts: partsOf(text),
+		open: /* @__PURE__ */ new Set(),
+		folds: []
+	};
+	drawnIn.set(container, now);
+	const { parts, headings, heads, notes } = now.parts;
+	if (parts.length === 0) return;
+	const paragraphs = [];
+	let at = 0;
+	for (const p of container.querySelectorAll(".reading-text > p")) {
+		const end = at + (p.textContent?.length ?? 0);
+		paragraphs.push({
+			p,
+			start: at,
+			end
+		});
+		at = end + 2;
+	}
+	const piecesOf = (from, to, className) => paragraphs.filter((x) => x.start < to && x.end > from).flatMap(({ p, start, end }) => {
+		if (from > start || to < end) return wrap(p, Math.max(0, from - start), Math.min(end, to) - start, className);
+		p.classList.add(className);
+		return [p];
+	});
+	for (const h of headings) piecesOf(h.start, h.end, "reading-heading");
+	for (const h of heads) piecesOf(h.start, h.end, "reading-stray-head");
+	const fold = (from, to, kind, name, more, tip) => {
+		const pieces = piecesOf(from, to, kind);
+		const first = pieces[0];
+		if (!first) return;
+		const marked = new Set(pieces.flatMap((x) => [...x.querySelectorAll(".highlight-mark")]).map((m) => m.dataset.highlightId)).size;
+		const size = marked ? `${more}, ${marked} ${marked === 1 ? "highlight" : "highlights"}` : more;
+		const button = el("button", {
+			className: `reading-fold ${kind}-fold`,
+			title: tip,
+			dataset: {
+				name,
+				more: size
+			},
+			attrs: {
+				type: "button",
+				"aria-label": `${name}, ${size}`
+			}
+		});
+		const place = first.closest(".highlight-mark") ?? first;
+		place.parentElement.insertBefore(button, place);
+		const made = {
+			start: from,
+			button,
+			pieces
+		};
+		button.addEventListener("click", (event) => {
+			event.stopPropagation();
+			set(container, made, !now.open.has(from));
+			container.dispatchEvent(new CustomEvent(FOLD_EVENT));
+		});
+		now.folds.push(made);
+		set(container, made, now.open.has(from));
+	};
+	for (const part of parts) {
+		const tip = part.named === "annota" ? "The book gives this part no title; Annota named it. It is not part of the argument, so it is folded." : "Not part of the argument, so it is folded.";
+		fold(part.start, part.end, "reading-part", part.name, sizeOf(text.slice(part.start, part.end)), tip);
+	}
+	for (const note of notes) fold(note.start, note.end, "reading-note", `Note ${note.number}`, sizeOf(text.slice(note.start, note.end)), "A footnote, which the scan set in the middle of the sentence.");
+}
+function set(container, fold, open) {
+	const { open: opened } = drawnIn.get(container);
+	if (open) opened.add(fold.start);
+	else opened.delete(fold.start);
+	for (const piece of fold.pieces) piece.classList.toggle("reading-folded", !open);
+	fold.button.setAttribute("aria-expanded", String(open));
+}
+function openPartsWith(container, holds) {
+	const shut = (drawnIn.get(container)?.folds ?? []).filter((f) => f.button.getAttribute("aria-expanded") === "false" && f.pieces.some(holds));
+	for (const fold of shut) set(container, fold, true);
+	if (shut.length > 0) container.dispatchEvent(new CustomEvent(FOLD_EVENT));
+	return shut.length > 0;
+}
+const openPartOf = (container, node) => openPartsWith(container, (piece) => piece.contains(node));
+function openPartsUnderSelection(container) {
+	const selection = window.getSelection();
+	const range = selection && !selection.isCollapsed && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+	if (!range || !container.contains(range.startContainer)) return false;
+	return openPartsWith(container, (piece) => {
+		const inside = document.createRange();
+		inside.selectNodeContents(piece);
+		if (range.compareBoundaryPoints(Range.START_TO_START, inside) > 0) inside.setStart(range.startContainer, range.startOffset);
+		if (range.compareBoundaryPoints(Range.END_TO_END, inside) < 0) inside.setEnd(range.endContainer, range.endOffset);
+		return range.intersectsNode(piece) && inside.toString().trim() !== "";
+	});
+}
+function wrap(p, from, to, className) {
+	const nodes = [];
+	const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+	for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+	const wrapped = [];
+	let at = 0;
+	for (const node of nodes) {
+		if (!(node instanceof Text)) {
+			if (node.classList.contains("reading-page-head") && at >= from && at < to) {
+				node.classList.add(className);
+				wrapped.push(node);
+			}
+			continue;
+		}
+		const start = at;
+		at += node.data.length;
+		const cut = {
+			from: Math.max(from, start) - start,
+			to: Math.min(to, at) - start
+		};
+		if (cut.to <= cut.from) continue;
+		const kept = cut.from > 0 ? node.splitText(cut.from) : node;
+		if (cut.to - cut.from < kept.data.length) kept.splitText(cut.to - cut.from);
+		const piece = el("span", { className });
+		kept.parentNode.replaceChild(piece, kept);
+		piece.append(kept);
+		wrapped.push(piece);
+	}
+	return wrapped;
+}
 function formatDay(iso) {
 	if (!iso) return "";
 	return new Date(iso).toLocaleDateString("en-GB", {
@@ -920,6 +1418,7 @@ function focusPassage(container, displayStart, displayEnd) {
 	clearFocusedPassage(container);
 	clearFindMatches(container);
 	const marks = markRangeInParagraphs(container, displayStart, displayEnd, "passage-focus");
+	for (const mark of marks) openPartOf(container, mark);
 	marks[0]?.scrollIntoView({ block: "center" });
 	return marks.length > 0;
 }
@@ -1034,10 +1533,10 @@ const themeOf = (look, deviceIsDark) => look.theme === "device" ? deviceIsDark ?
 const nextSize = (size, by) => SIZES[Math.min(SIZES.length - 1, Math.max(0, SIZES.indexOf(size) + by))];
 const KEPT_AS = "look";
 const PAPER = {
-	light: "#f7f6f3",
-	sepia: "#f2e8d5",
-	dark: "#1c1a15",
-	dim: "#35322c"
+	light: "#e6decd",
+	sepia: "#dccdaf",
+	dark: "#100e0b",
+	dim: "#26231e"
 };
 const deviceDark = () => window.matchMedia("(prefers-color-scheme: dark)");
 function keptLook() {
@@ -1398,18 +1897,27 @@ function turner(page, top, foot, on) {
 		const paragraphs = paragraphsOf(page);
 		const near = paragraphs.filter((p) => {
 			const box = p.getBoundingClientRect();
+			if (box.height === 0) return false;
 			return box.bottom > -far && box.top < far + window.innerHeight;
 		});
 		const range = document.createRange();
+		const pieces = near.flatMap((p) => {
+			range.selectNodeContents(p);
+			return [...range.getClientRects()].filter((r) => r.height > 0 && r.width > 0).map((r) => ({
+				top: r.top + window.scrollY,
+				bottom: r.bottom + window.scrollY
+			}));
+		});
+		for (const fold of page.querySelectorAll(".reading-fold")) {
+			const box = fold.getBoundingClientRect();
+			if (box.height > 0 && box.bottom > -far && box.top < far + window.innerHeight) pieces.push({
+				top: box.top + window.scrollY,
+				bottom: box.bottom + window.scrollY
+			});
+		}
 		return {
-			lines: linesFrom(near.flatMap((p) => {
-				range.selectNodeContents(p);
-				return [...range.getClientRects()].filter((r) => r.height > 0 && r.width > 0).map((r) => ({
-					top: r.top + window.scrollY,
-					bottom: r.bottom + window.scrollY
-				}));
-			})),
-			fromStart: near[0] === paragraphs[0]
+			lines: linesFrom(pieces),
+			fromStart: near[0] === paragraphs.find((p) => p.getBoundingClientRect().height > 0)
 		};
 	}
 	function settle() {
@@ -2442,6 +2950,7 @@ function drawStory() {
 		pageHeads: story.heads
 	});
 	paintHighlights(page, marksToPaint());
+	drawParts(page, story.text);
 	if (found) focusPassage(page, found.start, found.end);
 }
 function repaint() {
@@ -2472,6 +2981,7 @@ function hideBar() {
 	if (aaOver) return;
 	bar.hidden = true;
 	render(bar, null);
+	setSelectedHighlightMark(page, null);
 	paintWhenFree();
 }
 const line = (text, kind) => el("p", {
@@ -2782,6 +3292,7 @@ document.addEventListener("selectionchange", () => {
 	window.clearTimeout(settle);
 	settle = window.setTimeout(() => {
 		if (!open || busy || aaOver || bar.contains(document.activeElement)) return;
+		openPartsUnderSelection(page);
 		const now = chosenWords(page, open.story.text);
 		if (now) {
 			chosen = now;
@@ -2822,9 +3333,11 @@ page.addEventListener("click", (event) => {
 	const theirs = laptopMarks(open.story).find((m) => m.id === number);
 	if (id) barForOwn(id);
 	else if (theirs) barForLaptop(theirs);
+	setSelectedHighlightMark(page, number);
 	liftAbove(() => [...page.querySelectorAll(`.highlight-mark[data-highlight-id="${number}"]`)].at(-1)?.getBoundingClientRect().bottom ?? 0);
 });
 const pages = turner(page, top, document.querySelector("#foot"), () => look.pages === "turn" && open !== null);
+page.addEventListener(FOLD_EVENT, () => pages.settle());
 let touch = null;
 let turned = 0;
 document.addEventListener("pointerdown", (event) => {
@@ -2860,12 +3373,21 @@ function placeAtTop() {
 	const at = document.caretRangeFromPoint(box.left + 4, Math.max(box.top + 8, line));
 	return at && first.contains(at.startContainer) ? placeInText(paragraphs, at.startContainer, at.startOffset) : placeInText(paragraphs, first, 0);
 }
+function openAt(p, at) {
+	const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+	let left = at;
+	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+		if (left < node.data.length) return void openPartOf(page, node);
+		left -= node.data.length;
+	}
+}
 function scrollToPlace(at) {
 	if (at <= 0) return window.scrollTo(0, 0);
 	let start = 0;
 	for (const p of paragraphsOf(page)) {
 		const length = p.textContent?.length ?? 0;
 		if (at <= start + length) {
+			if (at < start + length) openAt(p, at - start);
 			const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
 			let left = at - start;
 			for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -2915,8 +3437,8 @@ function drawTop(back, title, status = null) {
 }
 async function openStory(key, at) {
 	const book = shelf?.books.find((b) => b.stories.some((s) => s.key === key));
-	const story$3 = await story(key);
-	if (!book || !story$3) return drawFront("That story is not in this library.");
+	const story$1 = await story(key);
+	if (!book || !story$1) return drawFront("That story is not in this library.");
 	enter({
 		at: "story",
 		key,
@@ -2924,15 +3446,15 @@ async function openStory(key, at) {
 	});
 	const passage = typeof at === "object" ? at : null;
 	open = {
-		story: story$3,
+		story: story$1,
 		book,
-		raw: rawOffsets(story$3),
+		raw: rawOffsets(story$1),
 		numbers: /* @__PURE__ */ new Map(),
 		found: passage?.mark ? null : passage
 	};
 	chosen = null;
 	hideBar();
-	drawTop(BACK_TO[cameFrom()], story$3.title, el("span", {
+	drawTop(BACK_TO[cameFrom()], story$1.title, el("span", {
 		className: "sync-line top-sync",
 		attrs: { role: "status" }
 	}));
@@ -2945,7 +3467,7 @@ async function openStory(key, at) {
 		window.scrollBy(0, -window.innerHeight / 5);
 		lookedUp = window.scrollY;
 		const { mark } = passage;
-		const theirs = mark?.laptop == null ? void 0 : laptopMarks(story$3).find((m) => m.id === mark.laptop);
+		const theirs = mark?.laptop == null ? void 0 : laptopMarks(story$1).find((m) => m.id === mark.laptop);
 		if (mark?.own) barForOwn(mark.own);
 		else if (theirs) barForLaptop(theirs);
 	}
@@ -3307,9 +3829,9 @@ async function drawFront(note) {
 	const held = shelf;
 	const place = await fact("place");
 	const from = place && held.books.find((b) => b.stories.some((s) => s.key === place.key));
-	const story$1 = from?.stories.find((s) => s.key === place.key);
-	if (from && story$1) {
-		const whole = await story(story$1.key);
+	const story$3 = from?.stories.find((s) => s.key === place.key);
+	if (from && story$3) {
+		const whole = await story(story$3.key);
 		const at = whole ? pageAt(whole, place.at) : null;
 		parts.push(el("button", {
 			className: "front-continue",
@@ -3322,11 +3844,11 @@ async function drawFront(note) {
 			}),
 			el("span", {
 				className: "front-story",
-				text: story$1.title
+				text: story$3.title
 			}),
 			el("span", {
 				className: "front-small",
-				text: [from.title === story$1.title ? null : from.title, at ? `p. ${at}` : null].filter(Boolean).join(" · ")
+				text: [from.title === story$3.title ? null : from.title, at ? `p. ${at}` : null].filter(Boolean).join(" · ")
 			})
 		]));
 	}
