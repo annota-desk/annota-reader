@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en" data-version="c736145b1935">
+<html lang="en" data-version="6f688e4236f6">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k988KyIMgqyzSRbnakXcSMLJMjYCXIJqcppqH8xazes=' 'sha256-sLiZH7bQ9EnQBDLSz+3RF/qZGKCK3lZE8cUH/QFxWDI='; style-src 'sha256-Ujr7orN8AU++x8H89oCWUUsUd7aZLVOt0jK5U6VnkkA='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k988KyIMgqyzSRbnakXcSMLJMjYCXIJqcppqH8xazes=' 'sha256-UEzvfVHMyVVtuBxflrpJBZKZ+7ve1+RT/22PU3ZTPeA='; style-src 'sha256-6kRRKqoGn10K8RdhaRqyhQhMPWENLhH8OkYZZMyM30o='; font-src data:; img-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'self'; connect-src https://api.github.com; form-action 'none'; base-uri 'none'; object-src 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -203,6 +203,10 @@
   --gold: linear-gradient(#fbe19a, #eebf52);
   --found-bg: #c9e0f5;
   --found-border: #3d7ab8;
+  --band: #d2c4a6;
+  --band-ink: #2b2110;
+  --waiting: #b86a00;
+  --behind: rgba(40, 32, 16, 0.28);
   --mark-ink: inherit;
   --shade: rgba(28, 27, 25, 0.12);
   --read-font: 'Literata', Georgia, serif;
@@ -235,6 +239,7 @@
   --card: linear-gradient(#fdf6e8, #f3e6cd);
   --card-shadow: inset 0 1px 0 #fffdf7, 0 -10px 34px rgba(60, 42, 14, 0.3);
   --card-line: rgba(74, 52, 18, 0.2);
+  --band: #c6b083;
   --shade: rgba(54, 43, 30, 0.16);
 }
 :root[data-theme='dark'] {
@@ -251,6 +256,10 @@
   --highlight-bg: rgba(230, 189, 92, 0.22);
   --found-bg: rgba(90, 158, 214, 0.22);
   --found-border: #5b9bd1;
+  --band: #3d3526;
+  --band-ink: #f6e6c2;
+  --waiting: #f0c765;
+  --behind: rgba(0, 0, 0, 0.5);
   --shade: rgba(0, 0, 0, 0.45);
   --choice-ink: #fffaf0;
   --quiet-ink: #ddd5c4;
@@ -289,10 +298,14 @@
   --highlight-bg: rgba(230, 189, 92, 0.22);
   --found-bg: rgba(110, 172, 222, 0.26);
   --found-border: #7fb2dc;
+  --band: #554b39;
+  --band-ink: #fbecca;
+  --waiting: #f0c765;
+  --behind: rgba(0, 0, 0, 0.42);
   --mark-ink: #f2ede2;
   --shade: rgba(0, 0, 0, 0.35);
   --choice-ink: #fffaf0;
-  --quiet-ink: #e6dfcf;
+  --quiet-ink: #ebe5d6;
   --danger-ink: #ffd0c9;
   --raise-a: #56676d;
   --raise-b: #445359;
@@ -445,7 +458,7 @@ p > .reading-part-fold { display: flex; width: fit-content; margin: 12px 0 10px;
 .top-sync { min-width: 74px; max-width: 40%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; font-size: 13px; color: var(--ink-faint); }
 
 
-:root[data-pages='turn'] .top::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 13px; background: linear-gradient(var(--sheet), var(--sheet)) center / min(100%, var(--column)) 100% no-repeat, var(--ground); }
+:root[data-pages='turn'] body:has(.reading-text) .top::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 13px; background: linear-gradient(var(--sheet), var(--sheet)) center / min(100%, var(--column)) 100% no-repeat, var(--ground); }
 :root[data-pages='turn'] .page:has(.reading-text) { padding-bottom: 100vh; }
 .foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; height: calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(var(--sheet), var(--sheet)) center / min(100%, var(--column)) 100% no-repeat, var(--ground); }
 
@@ -461,10 +474,12 @@ p > .reading-part-fold { display: flex; width: fit-content; margin: 12px 0 10px;
 .file-label { position: relative; overflow: hidden; }
 .file-input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 20px; }
 .front-continue .front-small { color: var(--quiet-ink); }
-.front-continue { display: block; width: 100%; margin: 0 0 20px; padding: 16px 18px; font: inherit; text-align: left; }
-.front-story { display: block; margin: 2px 0; font-size: 22px; font-weight: 600; }
+.front-continue-label { flex: none; color: var(--quiet-ink); font: 13px/1.25 -apple-system, 'Segoe UI', sans-serif; }
+.front-continue { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 4px 16px; font: inherit; text-align: left; }
+.front-continue-where { display: flex; flex: 1; align-items: baseline; gap: 10px; min-width: 0; max-width: 100%; }
+.front-story { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.front-continue-page { flex: none; font: 14px/1.3 -apple-system, 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
 .sync-line:empty { visibility: hidden; }
-.front-head + .sync-line { min-height: 21px; margin: -14px 0 14px; }
 .front-removed { padding: 10px 0 2px 24px; border-top: 1px solid var(--rule); }
 .check-list { margin: 0 0 8px; font: 16px/1.5 -apple-system, 'Segoe UI', sans-serif; }
 .check-list dt { color: var(--ink-faint); font-size: 14px; }
@@ -472,6 +487,54 @@ p > .reading-part-fold { display: flex; width: fit-content; margin: 12px 0 10px;
 .check-list .check-bad { color: var(--error); }
 .check-openings { margin: 0 0 14px; padding: 0; list-style: none; font: 15px/1.6 -apple-system, 'Segoe UI', sans-serif; }
 .check-openings li { padding: 6px 0; border-bottom: 1px solid var(--rule); }
+
+.top:has(.chooser) { flex-wrap: wrap; gap: 0 8px; padding: calc(4px + env(safe-area-inset-top)) max(16px, calc((100vw - var(--column)) / 2 + 48px)) 0; }
+.chooser { display: flex; flex: 1 1 0; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 3px 14px; text-align: left; font: 600 17px/1.2 -apple-system, 'Segoe UI', sans-serif; }
+.chooser, .top-search, .top:has(.chooser) .aa-button { border: 0; border-radius: 12px; background: linear-gradient(var(--raise-a), var(--raise-b)); color: var(--choice-ink); box-shadow: var(--raised-shadow); }
+.chooser:active, .top-search:active { filter: brightness(0.92); }
+.chooser[aria-expanded='true'] { background: linear-gradient(var(--press-a), var(--press-b)); box-shadow: var(--press-shadow); }
+.chooser-words { flex: 1; min-width: 0; }
+.chooser-project, .chooser-name { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.chooser-project { color: var(--quiet-ink); font-size: 12.5px; font-weight: 500; }
+.chooser-count { margin-left: 8px; color: var(--quiet-ink); font-size: 14px; font-weight: 400; }
+.chooser-arrow { flex: none; }
+.top-search { display: grid; flex: none; place-items: center; width: 48px; min-height: 44px; padding: 0; }
+.top:has(.chooser) .aa-button { width: 48px; padding: 0; }
+.icon { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.library-sync { flex: 1 0 100%; margin: 0; padding: 2px 2px 3px; font-size: 13px; line-height: 1.25; color: var(--ink-faint); }
+.library-sync::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: var(--success); }
+.library-sync[data-state='waiting'] { color: var(--ink); font-weight: 600; }
+.library-sync[data-state='unknown']::before { background: var(--ink-faint); }
+.library-sync[data-state='waiting']::before { background: var(--waiting); }
+.library-sync[data-state='wrong'] { padding-bottom: 7px; color: var(--error); font-weight: 600; font-size: 14px; }
+.library-sync[data-state='wrong']::before { background: var(--error); }
+
+.choices-behind { position: fixed; inset: 0; z-index: 8; background: var(--behind); font: 600 17px/1.3 -apple-system, 'Segoe UI', sans-serif; -webkit-user-select: none; user-select: none; }
+.choices { position: absolute; left: max(16px, calc((100vw - var(--column)) / 2 + 48px)); width: min(380px, calc(100vw - 32px)); max-height: calc(100dvh - 90px - env(safe-area-inset-top)); padding: 8px; overflow-y: auto; overscroll-behavior: contain; border-radius: 14px; background: var(--card); color: var(--choice-ink); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 14px 40px rgba(0, 0, 0, 0.35); }
+.choices-title { margin: 6px 10px 4px; color: var(--quiet-ink); font-size: 14px; font-weight: 700; }
+.choices-project + .choices-project { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--card-line); }
+.choice { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 4px 12px 4px 10px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; }
+.choice[aria-selected='true'] { background: var(--point); color: var(--point-ink); }
+.choice:active { filter: brightness(0.92); }
+.choice-tick { flex: none; width: 21px; height: 21px; }
+.choice-name { flex: 1; min-width: 0; }
+.choice-count { flex: none; font-weight: 400; font-variant-numeric: tabular-nums; }
+
+
+.page:has(> .library) { padding-top: 10px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.front-quick { display: flex; gap: 10px; }
+.front-quick .front-doors { flex: none; margin: 0; }
+.front-quick .front-door { padding: 0 18px; white-space: nowrap; }
+.library .front-note { margin: 0 0 10px; padding: 9px 14px; font-size: 16px; }
+
+.library-group { display: flex; align-items: baseline; gap: 10px; margin: 18px -12px 0; padding: 5px 12px; border-radius: 8px; background: var(--band); color: var(--band-ink); font: 700 16px/1.35 -apple-system, 'Segoe UI', sans-serif; }
+.front-quick + .library-group { margin-top: 12px; }
+.library-group-count { margin-left: auto; font-size: 13px; font-weight: 400; }
+.library .front-book { min-height: 46px; padding: 9px 0; }
+.library .front-foot { margin-top: 20px; }
+.whose { margin: 0 0 14px; font: 15px/1.4 -apple-system, 'Segoe UI', sans-serif; color: var(--ink-soft); }
+.whose strong { color: var(--ink); }
+
 .front-group { margin: 26px 0 6px; font-size: 20px; font-weight: 600; }
 .front-entry { border-bottom: 1px solid var(--rule); }
 .front-book, .front-row { display: block; width: 100%; min-height: 48px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
@@ -487,7 +550,7 @@ p > .reading-part-fold { display: flex; width: fit-content; margin: 12px 0 10px;
 }
 
 
-.front-doors { display: flex; gap: 10px; margin: 0 0 8px; }
+.front-doors { display: flex; gap: 10px; }
 .front-door { flex: 1; min-height: 48px; padding: 0 6px; font: 600 16px -apple-system, 'Segoe UI', sans-serif; }
 .search-box { display: block; width: 100%; min-height: 50px; margin: 0 0 12px; padding: 0 16px; border: 1px solid var(--card-line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 19px var(--read-font); -webkit-appearance: none; appearance: none; }
 .search-box::placeholder { color: var(--ink-faint); opacity: 1; }
@@ -567,6 +630,17 @@ body:has(.note-box) .aa-button { visibility: hidden; }
   .top-back { min-height: 48px; }
   .top-sync { min-width: 56px; }
   .front-title { font-size: 26px; }
+  .top:has(.chooser) { padding: calc(4px + env(safe-area-inset-top)) 18px 0; }
+  .choices { left: 18px; width: calc(100vw - 36px); }
+  .page:has(> .library) { padding-top: 4px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  .front-quick { flex-direction: column; gap: 6px; }
+  .front-quick .front-door { min-height: 44px; }
+  .front-continue { flex-direction: column; align-items: stretch; justify-content: center; gap: 0; min-height: 44px; padding-top: 3px; padding-bottom: 3px; }
+  .front-continue-where { flex: none; }
+  .front-continue-label { font-size: 12px; }
+  .library-group { padding-top: 3px; padding-bottom: 3px; }
+  .front-quick + .library-group { margin-top: 6px; }
+  .front-quick + .library-group + .front-books > .front-entry:first-child .front-book { padding-top: 4px; }
   .front-row, .mark-row { padding-left: 16px; }
   .front-link { margin-left: -6px; }
   .aa-label { width: 60px; font-size: 13px; }
@@ -748,6 +822,52 @@ function message(text, kind = "empty") {
 		className: kind === "error" ? "notice notice-error" : "notice",
 		text
 	});
+}
+const PATHS = {
+	note: "M3 13l.7-2.9L11 2.8l2.2 2.2-7.3 7.3L3 13zM9.5 4.3l2.2 2.2",
+	tag: "M2.5 7.6V2.5h5.1l6 6-5.1 5.1-6-6zM5.4 5.4h.01",
+	link: "M6.6 9.4l2.8-2.8M7.3 4.7l1.6-1.6a2.7 2.7 0 013.9 3.9l-1.6 1.5M8.7 11.3l-1.6 1.6a2.7 2.7 0 01-3.9-3.9l1.6-1.5",
+	claim: "M8 1.8a4.3 4.3 0 00-2.4 7.9c.5.4.8.9.8 1.5h3.2c0-.6.3-1.1.8-1.5A4.3 4.3 0 008 1.8zM6.4 13.6h3.2",
+	copy: "M5.5 5.5h7.7v7.7H5.5zM10.5 5.5V2.8H2.8v7.7h2.7",
+	cite: "M3 4.2h4v4c0 2-1 3.2-3 3.8M9.3 4.2h4v4c0 2-1 3.2-3 3.8",
+	trash: "M2.8 4.3h10.4M6.2 4.3V2.6h3.6v1.7M4.2 4.3l.6 9h6.4l.6-9M6.8 6.8v4M9.2 6.8v4",
+	mark: "M9.6 2.7l3.7 3.7-5.6 5.6H4.6L4 11.4V8.3zM2.5 14h11",
+	ask: "M2.6 3.2h10.8v7.6H7.4L4.4 13.4v-2.6H2.6z",
+	add: "M8 3v10M3 8h10",
+	search: "M7 2.6a4.4 4.4 0 110 8.8 4.4 4.4 0 010-8.8zM10.2 10.2l3.4 3.4",
+	folder: "M2 4h4.2l1.4 1.7H14v7H2z",
+	archive: "M2.2 3h11.6v3H2.2zM3.2 6v7h9.6V6M6.5 8.8h3",
+	out: "M8 9.8V2.4M5.2 5L8 2.2 10.8 5M3 9.2v4h10v-4",
+	key: "M10.2 8.4a3.2 3.2 0 10-2.6-2.6L2.6 10.8v2.6h2.6v-1.6h1.6v-1.6l1-.9M11 5h.01",
+	text: "M3 3.6h10M3 6.8h10M3 10h10M3 13.2h6",
+	camera: "M2.2 4.8h3l1-1.6h3.6l1 1.6h3v8H2.2zM8 6.6a2.2 2.2 0 110 4.4 2.2 2.2 0 010-4.4z",
+	book: "M8 4.2C6.6 3 4.6 2.7 2.4 2.8v9.6c2.2-.1 4.2.2 5.6 1.4 1.4-1.2 3.4-1.5 5.6-1.4V2.8C11.4 2.7 9.4 3 8 4.2zM8 4.2v9.6",
+	device: "M4.4 1.9h7.2v12.2H4.4zM7.2 12h1.6",
+	save: "M8 2.4v7.4M5.2 7L8 9.8 10.8 7M3 9.2v4h10v-4",
+	clock: "M8 2.2a5.8 5.8 0 110 11.6A5.8 5.8 0 018 2.2zM8 4.8V8l2.2 1.5",
+	width: "M2 8h12M4.6 5.4L2 8l2.6 2.6M11.4 5.4L14 8l-2.6 2.6",
+	fold: "M13.4 3v10M3 8h7M7.4 5.2L10.2 8l-2.8 2.8",
+	info: "M8 2.2a5.8 5.8 0 110 11.6A5.8 5.8 0 018 2.2zM8 7.4v3.6M8 5h.01",
+	list: "M6 4h7.6M6 8h7.6M6 12h7.6M2.6 4h.01M2.6 8h.01M2.6 12h.01",
+	number: "M6.4 2.8L5 13.2M11 2.8L9.6 13.2M3 6h10.4M2.6 10H13",
+	check: "M2.4 8.6l3 3 5-6.4M9 11l.8.8 4-5.6",
+	spark: "M8 2l1.5 4.5L14 8l-4.5 1.5L8 14l-1.5-4.5L2 8l4.5-1.5z"
+};
+const SVG = "http://www.w3.org/2000/svg";
+function icon(name) {
+	const svg = document.createElementNS(SVG, "svg");
+	for (const [key, value] of Object.entries({
+		class: `icon icon-${name}`,
+		viewBox: "0 0 16 16",
+		width: "16",
+		height: "16",
+		"aria-hidden": "true",
+		focusable: "false"
+	})) svg.setAttribute(key, value);
+	const path = document.createElementNS(SVG, "path");
+	path.setAttribute("d", PATHS[name]);
+	svg.append(path);
+	return svg;
 }
 const ruled$1 = /* @__PURE__ */ new Set();
 const FILL_ALPHA = .28;
@@ -1644,6 +1764,95 @@ function aaPanel(look, choose, done) {
 		row("Pages", PAGES.map((p) => press(p.label, look.pages === p.id, { pages: p.id })))
 	];
 }
+function chooserButton(project, offer, open) {
+	return el("button", {
+		className: "chooser",
+		attrs: {
+			type: "button",
+			"aria-haspopup": "listbox",
+			"aria-expanded": "false",
+			"aria-label": `Books shown: ${project ? `${project}, ` : ""}${offer.name}`
+		},
+		onClick: open
+	}, [el("span", { className: "chooser-words" }, [project ? el("span", {
+		className: "chooser-project",
+		text: project
+	}) : null, el("span", { className: "chooser-name" }, [offer.name, el("span", {
+		className: "chooser-count",
+		text: String(offer.count)
+	})])]), el("span", {
+		className: "chooser-arrow",
+		text: "▾",
+		attrs: { "aria-hidden": "true" }
+	})]);
+}
+function openChoices(under, projects, now, pick, leave) {
+	const several = projects.length > 1;
+	const list = el("div", {
+		className: "choices",
+		attrs: {
+			role: "listbox",
+			"aria-label": "Books shown"
+		}
+	}, projects.map(({ project, offers }) => el("div", {
+		className: "choices-project",
+		attrs: {
+			role: "group",
+			"aria-label": project.title
+		}
+	}, [several ? el("p", {
+		className: "choices-title",
+		text: project.title
+	}) : null, ...offers.map((o) => {
+		const chosen = project.id === now.project && o.group === now.group;
+		return el("button", {
+			className: "choice",
+			attrs: {
+				type: "button",
+				role: "option",
+				"aria-selected": String(chosen)
+			},
+			onClick: () => pick({
+				project: project.id,
+				group: o.group
+			})
+		}, [
+			el("span", { className: "choice-tick" }, chosen ? "✓" : null),
+			el("span", {
+				className: "choice-name",
+				text: o.name
+			}),
+			el("span", {
+				className: "choice-count",
+				text: String(o.count)
+			})
+		]);
+	})])));
+	const behind = el("div", { className: "choices-behind" }, [list]);
+	behind.addEventListener("click", (event) => {
+		if (event.target === behind) leave();
+	});
+	behind.addEventListener("keydown", (event) => {
+		if (event.key === "Escape") leave();
+		const all = [...list.querySelectorAll(".choice")];
+		const by = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (!by) return;
+		event.preventDefault();
+		all[(all.indexOf(document.activeElement) + by + all.length) % all.length]?.focus();
+	});
+	list.style.top = `${Math.round(under.getBoundingClientRect().bottom + 6)}px`;
+	document.body.append(behind);
+	under.setAttribute("aria-expanded", "true");
+	list.querySelector("[aria-selected=\"true\"]")?.focus({ preventScroll: true });
+	return { close: () => {
+		behind.remove();
+		under.setAttribute("aria-expanded", "false");
+		if (under.isConnected) under.focus({ preventScroll: true });
+	} };
+}
 const agent = navigator.userAgent;
 const ANDROID = /Android/.test(agent);
 const KIND = ANDROID ? /Mobile/.test(agent) ? "phone" : "tablet" : /iPhone/.test(agent) ? "phone" : /iPad/.test(agent) || /Macintosh/.test(agent) && navigator.maxTouchPoints > 1 ? "iPad" : "computer";
@@ -1975,6 +2184,52 @@ function turner(page, top, foot, on) {
 		}
 	};
 }
+const OLDEST = 2;
+function withProjects(held) {
+	if (Array.isArray(held.projects)) return held;
+	const { project, tags, groups, books, ...rest } = held;
+	return {
+		...rest,
+		projects: [{
+			...project,
+			tags,
+			groups
+		}],
+		books: books.map((b) => ({
+			...b,
+			project: project.id
+		}))
+	};
+}
+var NotOpened = class extends Error {};
+const hex = (bytes) => Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+async function fingerprint(bytes) {
+	return hex(await crypto.subtle.digest("SHA-256", bytes));
+}
+function headerOf(bytes) {
+	const end = bytes.subarray(0, 1e3).indexOf(10);
+	if (end < 0) return null;
+	try {
+		const header = JSON.parse(new TextDecoder().decode(bytes.subarray(0, end)));
+		return header.annotaReader === "library" && Number.isInteger(header.format) ? {
+			header,
+			from: end + 1
+		} : null;
+	} catch {
+		return null;
+	}
+}
+async function openLibraryFile(bytes) {
+	const found = headerOf(bytes);
+	if (!found) throw new NotOpened("This is not an Annota library file. Choose the one named “Annota library.annota”.");
+	const { header, from } = found;
+	if (header.format > 3) throw new NotOpened("This library file was written by a newer Annota than this app understands. Connect to the internet, open this app, wait half a minute, then close it fully and open it again: that updates it.");
+	if (header.format < OLDEST) throw new NotOpened("This library file was written by an older Annota. Open Annota on the laptop, wait a minute, then open the new file here.");
+	const body = bytes.subarray(from);
+	if (body.length !== header.size || await fingerprint(body) !== header.sha256) throw new NotOpened("This library file has not arrived whole. Wait a minute for Google Drive to finish, then open it again.");
+	const text = await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+	return withProjects(JSON.parse(text));
+}
 const NAME = "annota-reader";
 const VERSION$1 = 1;
 let opening = null;
@@ -2015,7 +2270,10 @@ async function read(table, ask) {
 		asked.onerror = () => reject(asked.error ?? /* @__PURE__ */ new Error("the storage could not be read"));
 	});
 }
-const shelf$1 = () => read("facts", (s) => s.get("shelf"));
+const shelf$1 = async () => {
+	const held = await read("facts", (s) => s.get("shelf"));
+	return held && withProjects(held);
+};
 const story = (key) => read("stories", (s) => s.get(key));
 const ownMarks = () => read("marks", (s) => s.getAll());
 const fact = (name) => read("facts", (s) => s.get(name));
@@ -2149,7 +2407,7 @@ async function askAgain() {
 	frame.remove();
 	return answer;
 }
-async function settled(r) {
+async function settled$1(r) {
 	const coming = r.installing ?? r.waiting;
 	if (!coming) return;
 	await Promise.race([new Promise((done) => {
@@ -2162,7 +2420,7 @@ async function mend() {
 	if (!navigator.onLine) return;
 	const held = await registration();
 	if (held?.active) await held.update().catch(() => void 0);
-	await settled(held?.active ? held : await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }));
+	await settled$1(held?.active ? held : await navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }));
 }
 let working = null;
 const keep = (openings) => working ??= look$1(openings).finally(() => working = null);
@@ -2256,35 +2514,44 @@ async function check() {
 		}
 	];
 }
-var NotOpened = class extends Error {};
-const hex = (bytes) => Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
-async function fingerprint(bytes) {
-	return hex(await crypto.subtle.digest("SHA-256", bytes));
+function booksIn(held, { project, group }) {
+	const all = held.books.filter((b) => b.project === project);
+	if (group === "all") return all;
+	const groups = held.projects.find((p) => p.id === project)?.groups ?? [];
+	if (group === "none") return all.filter((b) => !groups.some((g) => g.books.includes(b.id)));
+	const chosen = groups.find((g) => g.id === group);
+	return all.filter((b) => chosen?.books.includes(b.id));
 }
-function headerOf(bytes) {
-	const end = bytes.subarray(0, 1e3).indexOf(10);
-	if (end < 0) return null;
-	try {
-		const header = JSON.parse(new TextDecoder().decode(bytes.subarray(0, end)));
-		return header.annotaReader === "library" && Number.isInteger(header.format) ? {
-			header,
-			from: end + 1
-		} : null;
-	} catch {
-		return null;
-	}
+function offersIn(held, project) {
+	const groups = held.projects.find((p) => p.id === project)?.groups ?? [];
+	const offer = (group, name) => ({
+		group,
+		name,
+		count: booksIn(held, {
+			project,
+			group
+		}).length
+	});
+	const rest = offer("none", "Not in a group");
+	return [
+		offer("all", "All books"),
+		...groups.map((g) => offer(g.id, g.name)),
+		...groups.length > 0 && rest.count > 0 ? [rest] : []
+	];
 }
-async function openLibraryFile(bytes) {
-	const found = headerOf(bytes);
-	if (!found) throw new NotOpened("This is not an Annota library file. Choose the one named “Annota library.annota”.");
-	const { header, from } = found;
-	if (header.format > 2) throw new NotOpened("This library file was written by a newer Annota than this app understands. Connect to the internet, open this app, wait half a minute, then close it fully and open it again: that updates it.");
-	if (header.format < 2) throw new NotOpened("This library file was written by an older Annota. Open Annota on the laptop, wait a minute, then open the new file here.");
-	const body = bytes.subarray(from);
-	if (body.length !== header.size || await fingerprint(body) !== header.sha256) throw new NotOpened("This library file has not arrived whole. Wait a minute for Google Drive to finish, then open it again.");
-	const text = await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
-	return JSON.parse(text);
+function settled(held, last) {
+	const project = held.projects.find((p) => p.id === last?.project)?.id ?? held.projects[0]?.id ?? 0;
+	return {
+		project,
+		group: last?.project === project && offersIn(held, project).some((o) => o.group === last.group) ? last.group : "all"
+	};
 }
+function toldOf(held, about, project) {
+	if (about?.projects) return about.projects.find((p) => p.id === project);
+	return about && project === held.projects[0]?.id ? about : void 0;
+}
+const tagsIn = (held, about, project) => toldOf(held, about, project)?.tags ?? held.projects.find((p) => p.id === project)?.tags ?? [];
+const projectOf = (held, { mark: { place } }) => held.books.find((b) => b.stories.some((s) => s.key === place.story))?.project ?? place.projectId;
 const LETTER = /[\p{L}\p{N}]/u;
 const BETWEEN = 6;
 function fold(text) {
@@ -2330,10 +2597,12 @@ function glimpse(text, { start, end }, room = 70) {
 }
 const STORIES = 15;
 const PLACES = 3;
-function searchPage(page, books, openAt) {
+function searchPage(page, where, openAt) {
 	const folded = /* @__PURE__ */ new Map();
 	let typed = "";
 	let hits = null;
+	let foundIn = 0;
+	let all = "every book here";
 	let shown = STORIES;
 	const whole = /* @__PURE__ */ new Set();
 	let turn = 0;
@@ -2362,16 +2631,17 @@ function searchPage(page, books, openAt) {
 		whole.clear();
 		if (words.length === 0) {
 			render(list, null);
-			status.textContent = typed.trim() ? "Type at least two letters." : "Finds the words side by side, as you type them, in every book here.";
+			status.textContent = typed.trim() ? "Type at least two letters." : "Finds the words side by side, as you type them, in " + all + ".";
 			return;
 		}
-		const all = books().flatMap((book) => book.stories.map((story) => ({
+		const { id, books } = where();
+		const stories = books.flatMap((book) => book.stories.map((story) => ({
 			book,
 			story
 		})));
 		const found = [];
-		for (let i = 0; i < all.length; i += 12) {
-			const some = all.slice(i, i + 12);
+		for (let i = 0; i < stories.length; i += 12) {
+			const some = stories.slice(i, i + 12);
 			await Promise.all(some.map(async ({ story: story$4 }) => folded.has(story$4.key) || folded.set(story$4.key, fold((await story(story$4.key))?.text ?? ""))));
 			if (mine !== turn) return;
 			for (const one of some) {
@@ -2384,6 +2654,7 @@ function searchPage(page, books, openAt) {
 			if (i % 48 === 0) status.textContent = "Searching…";
 		}
 		hits = found;
+		foundIn = id;
 		await fill();
 	}
 	async function fill() {
@@ -2395,7 +2666,7 @@ function searchPage(page, books, openAt) {
 			text: await story(h.story.key)
 		})));
 		if (mine !== turn) return;
-		status.textContent = count === 0 ? "Not in any book here." : `${count.toLocaleString("en-GB")} ${count === 1 ? "place" : "places"} in ${hits.length} ${hits.length === 1 ? "story or article" : "stories and articles"}`;
+		status.textContent = count === 0 ? `Not in ${all.replace("every", "any")}.` : `${count.toLocaleString("en-GB")} ${count === 1 ? "place" : "places"} in ${hits.length} ${hits.length === 1 ? "story or article" : "stories and articles"}`;
 		const more = hits.length - some.length;
 		render(list, [...some.flatMap(({ h, text }) => text ? [entry(h, text)] : []), more > 0 ? el("button", {
 			className: "front-link",
@@ -2457,8 +2728,13 @@ function searchPage(page, books, openAt) {
 	});
 	return {
 		draw() {
+			const { id, whose } = where();
+			all = whose ? "every book of this project" : "every book here";
+			box.placeholder = whose ? "Search this project" : "Search all books";
+			box.setAttribute("aria-label", box.placeholder);
 			box.value = typed;
 			render(page, [
+				whose,
 				box,
 				status,
 				list
@@ -2466,7 +2742,7 @@ function searchPage(page, books, openAt) {
 			if (!typed) {
 				look();
 				box.focus();
-			} else if (!hits) look();
+			} else if (!hits || foundIn !== id) look();
 		},
 		forget() {
 			turn++;
@@ -2861,6 +3137,10 @@ const top = requireElement("top");
 const page = requireElement("page");
 const bar = requireElement("bar");
 let shelf = null;
+let choice = {
+	project: 0,
+	group: "all"
+};
 let own = [];
 let desk = null;
 let about = null;
@@ -2928,8 +3208,8 @@ function laptopMarks(story) {
 	}) ?? []);
 	return Object.values(desk).flat().filter((m) => m.story === story.key && m.version === story.version && !mine.some((o) => o.mark.id === m.from?.mark) && !drawn.some((d) => d.start === m.start && d.end === m.end));
 }
-const tags = () => about?.tags ?? shelf?.tags ?? [];
-const tagOf = (id) => tags().find((t) => t.id === id) ?? null;
+const tags = () => shelf && open ? tagsIn(shelf, about, open.book.project) : [];
+const tagOf = (id) => shelf?.projects.flatMap((p) => tagsIn(shelf, about, p.id)).find((t) => t.id === id) ?? null;
 function drawStory() {
 	if (!open) return;
 	const { story, book, found } = open;
@@ -3045,7 +3325,7 @@ async function make(tag) {
 		return barForSelection("Not kept yet: here Annota can keep only the words now shown. Tap “Highlight” or a tag again to keep them.");
 	}
 	const mark = newMark(crypto.randomUUID(), {
-		projectId: shelf.project.id,
+		projectId: book.project,
 		bookId: book.id,
 		bookTitle: book.title,
 		fingerprint: book.fingerprint,
@@ -3191,7 +3471,7 @@ function enter(to) {
 const cameFrom = () => {
 	const now = step();
 	const at = now.at === "aa" ? now.over : now;
-	return at.at === "story" || at.at === "note" ? at.from : at.at === "aa" ? "library" : at.at;
+	return at.at === "story" || at.at === "note" ? at.from : at.at === "aa" || at.at === "choose" ? "library" : at.at;
 };
 let leaveNote = () => Promise.resolve();
 function noteLeft() {
@@ -3214,7 +3494,14 @@ window.addEventListener("popstate", () => void (async () => {
 		hideBar();
 		if (JSON.stringify(now) === JSON.stringify(under)) return;
 	}
+	if (choices && now.at !== "choose") {
+		choices.close();
+		choices = null;
+		if (now.at === "library" && !newChoice) return;
+		newChoice = false;
+	}
 	if (now.at === "aa") openAa();
+	else if (now.at === "choose") choose();
 	else if (now.at === "story" || now.at === "note") {
 		if (open?.story.key !== now.key) await openStory(now.key, null);
 	} else await drawPage[now.at]();
@@ -3222,7 +3509,7 @@ window.addEventListener("popstate", () => void (async () => {
 function goUp() {
 	const now = step();
 	const at = now.at === "aa" ? now.over.at : now.at;
-	if (at === "library") return void drawPage.library();
+	if (at === "library" || at === "choose") return void drawPage.library();
 	history.go(-1 - Number(now.at === "aa") - Number(at === "note"));
 }
 const BACK_TO = {
@@ -3483,6 +3770,15 @@ function openFrom(from, key, at) {
 	seats[from] = window.scrollY;
 	openStory(key, at);
 }
+const projectName = () => shelf && shelf.projects.length > 1 ? shelf.projects.find((p) => p.id === choice.project)?.title ?? null : null;
+const whose = () => {
+	const name = projectName();
+	return name === null ? null : el("p", { className: "whose" }, ["Project: ", el("strong", { text: name })]);
+};
+const projectBooks = () => shelf ? booksIn(shelf, {
+	project: choice.project,
+	group: "all"
+}) : [];
 async function beside(name, title, draw) {
 	await keepPlace();
 	open = null;
@@ -3495,12 +3791,17 @@ async function beside(name, title, draw) {
 	window.scrollTo(0, seats[name] ?? 0);
 	seats[name] = 0;
 }
-const search = searchPage(page, () => shelf?.books ?? [], (key, at) => openFrom("search", key, at));
+const search = searchPage(page, () => ({
+	id: choice.project,
+	whose: whose(),
+	books: projectBooks()
+}), (key, at) => openFrom("search", key, at));
 const drawSearch = () => beside("search", "Search", () => search.draw());
 const isHere = (m) => shelf?.books.some((b) => b.stories.some((s) => s.key === m.story && s.version === m.version)) ?? false;
 const openTags = /* @__PURE__ */ new Set();
 async function drawMarks() {
-	const stories = (shelf?.books ?? []).flatMap((b) => b.stories.map((s) => ({
+	const mine = own.filter((o) => shelf && projectOf(shelf, o) === choice.project);
+	const stories = projectBooks().flatMap((b) => b.stories.map((s) => ({
 		key: s.key,
 		title: s.title,
 		elsewhere: laptopMarks(s)
@@ -3512,13 +3813,15 @@ async function drawMarks() {
 		texts.set(s.key, text);
 		if (text) s.elsewhere = laptopMarks(text);
 	}
-	const groups = await gather(stories, own, tags(), HERE, async (key) => texts.get(key) ?? story(key));
+	const groups = await gather(stories, mine, shelf ? tagsIn(shelf, about, choice.project) : [], HERE, async (key) => texts.get(key) ?? story(key));
 	const shown = groups.reduce((sum, g) => sum + g.marks.length, 0);
+	const apart = own.filter((o) => shelf && !o.mark.gone.value && !shelf.projects.some((p) => p.id === projectOf(shelf, o))).length;
 	const unseen = desk ? Object.values(desk).flat().filter((m) => !isHere(m) && !own.some((o) => o.mark.id === m.from?.mark)).length : 0;
 	await beside("marks", "My marks", () => render(page, [
+		whose(),
 		shown === 0 ? el("p", {
 			className: "front-line",
-			text: "There are no marks yet. Select some words in a story to make one."
+			text: `There are no marks ${projectName() === null ? "" : "in this project "}yet. Select some words in a story to make one.`
 		}) : null,
 		...groups.map((g) => {
 			const list = el("div", { className: "front-stories" });
@@ -3548,6 +3851,10 @@ async function drawMarks() {
 			fill();
 			return el("div", { className: "front-entry" }, [head, list]);
 		}),
+		apart > 0 ? el("p", {
+			className: "front-small",
+			text: `${n(apart, "mark of yours is", "marks of yours are")} in a project that is not in this library now. ${apart === 1 ? "It is" : "They are"} kept, here and on the laptop.`
+		}) : null,
 		unseen > 0 ? el("p", {
 			className: "front-small",
 			text: `${n(unseen, "more mark is", "more marks are")} in a book, or in a newer text of one, that is not on ${HERE}. Open the newest library file to see ${unseen === 1 ? "it" : "them"}.`
@@ -3587,10 +3894,10 @@ function markRow(m) {
 async function whereIs(e) {
 	const mine = e.markId === null ? null : ownOf(e.markId);
 	if (mine && !mine.mark.gone.value) {
-		const story$2 = await story(mine.mark.place.story);
-		const at = story$2 ? standsAt(mine, story$2) : null;
-		return story$2 && at ? {
-			key: story$2.key,
+		const story$3 = await story(mine.mark.place.story);
+		const at = story$3 ? standsAt(mine, story$3) : null;
+		return story$3 && at ? {
+			key: story$3.key,
 			at: {
 				...at,
 				mark: {
@@ -3615,45 +3922,50 @@ async function whereIs(e) {
 }
 const openClaims = /* @__PURE__ */ new Set();
 async function drawClaims() {
-	const claims = about?.claims ?? [];
+	const told = shelf ? toldOf(shelf, about, choice.project) : void 0;
+	const claims = told?.claims ?? [];
 	const where = new Map(await Promise.all(claims.flatMap((c) => c.evidence.map(async (e) => [e, await whereIs(e)]))));
 	const sections = [...new Set(claims.map((c) => c.section))];
-	await beside("claims", "My claims", () => render(page, [claims.length === 0 ? el("p", {
-		className: "front-line",
-		text: about ? "There are no claims yet. They are made on the laptop." : "Claims come from the laptop with the first sync."
-	}) : null, ...sections.flatMap((section) => [el("h2", {
-		className: "front-group",
-		text: section
-	}), ...claims.filter((c) => c.section === section).map((claim) => {
-		const inside = el("div", { className: "claim-inside" });
-		const head = el("button", {
-			className: "claim-head",
-			attrs: { type: "button" },
-			onClick: () => {
-				if (!openClaims.delete(claim.id)) openClaims.add(claim.id);
-				fill();
-			}
-		}, [el("span", {
-			className: "claim-place",
-			text: String(claim.place)
-		}), el("span", {}, [el("span", {
-			className: "claim-sentence",
-			text: claim.sentence
-		}), el("span", {
-			className: "front-small",
-			text: claim.evidence.length ? n(claim.evidence.length, "piece of evidence", "pieces of evidence") : "No evidence yet"
-		})])]);
-		const fill = () => {
-			const isOpen = openClaims.has(claim.id);
-			head.setAttribute("aria-expanded", String(isOpen));
-			render(inside, isOpen ? [claim.paragraph ? el("p", {
-				className: "claim-paragraph",
-				text: claim.paragraph
-			}) : null, ...claim.evidence.map((e) => evidenceRow(e, where.get(e) ?? null))] : null);
-		};
-		fill();
-		return el("section", { className: "front-entry" }, [head, inside]);
-	})])]));
+	await beside("claims", "My claims", () => render(page, [
+		whose(),
+		claims.length === 0 ? el("p", {
+			className: "front-line",
+			text: told ? `There are no claims ${projectName() === null ? "" : "in this project "}yet. They are made on the laptop.` : "Claims come from the laptop with the first sync."
+		}) : null,
+		...sections.flatMap((section) => [el("h2", {
+			className: "front-group",
+			text: section
+		}), ...claims.filter((c) => c.section === section).map((claim) => {
+			const inside = el("div", { className: "claim-inside" });
+			const head = el("button", {
+				className: "claim-head",
+				attrs: { type: "button" },
+				onClick: () => {
+					if (!openClaims.delete(claim.id)) openClaims.add(claim.id);
+					fill();
+				}
+			}, [el("span", {
+				className: "claim-place",
+				text: String(claim.place)
+			}), el("span", {}, [el("span", {
+				className: "claim-sentence",
+				text: claim.sentence
+			}), el("span", {
+				className: "front-small",
+				text: claim.evidence.length ? n(claim.evidence.length, "piece of evidence", "pieces of evidence") : "No evidence yet"
+			})])]);
+			const fill = () => {
+				const isOpen = openClaims.has(claim.id);
+				head.setAttribute("aria-expanded", String(isOpen));
+				render(inside, isOpen ? [claim.paragraph ? el("p", {
+					className: "claim-paragraph",
+					text: claim.paragraph
+				}) : null, ...claim.evidence.map((e) => evidenceRow(e, where.get(e) ?? null))] : null);
+			};
+			fill();
+			return el("section", { className: "front-entry" }, [head, inside]);
+		})])
+	]));
 }
 function evidenceRow(e, at) {
 	const parts = [
@@ -3688,8 +4000,27 @@ function syncWords() {
 	if (waiting) return `${waiting} waiting`;
 	return keeper.wentWell === null && keeper.trouble === null ? "" : "Synced";
 }
+function syncLine() {
+	const waiting = own.filter((o) => !hasLeft(o)).length;
+	const marks = n(waiting, "mark", "marks");
+	if (!keeper) return waiting ? `${marks} only on ${HERE}: the laptop is not connected yet` : "The laptop is not connected yet";
+	const kind = keeper.trouble?.kind;
+	if (kind === "offline") return waiting ? `Offline. ${marks} waiting to sync` : "Offline. No marks are waiting";
+	if (kind && kind !== "limit") return syncWords();
+	if (waiting) return `${marks} waiting to sync`;
+	return keeper.wentWell === null ? "Looking for changes…" : "Synced";
+}
+function syncState() {
+	const kind = keeper?.trouble?.kind;
+	if (kind && kind !== "offline" && kind !== "limit") return "wrong";
+	if (own.some((o) => !hasLeft(o))) return "waiting";
+	return keeper && keeper.wentWell !== null && !kind ? "ok" : "unknown";
+}
 function tellSync() {
-	for (const at of document.querySelectorAll(".sync-line")) at.textContent = syncWords();
+	for (const at of document.querySelectorAll(".sync-line")) {
+		at.textContent = at.classList.contains("top-sync") ? syncWords() : syncLine();
+		at.dataset.state = syncState();
+	}
 }
 const readMarks = async () => {
 	own = await ownMarks();
@@ -3721,11 +4052,11 @@ async function openLibrary(file) {
 	await drawFront("Opening the library file…");
 	try {
 		const library = await openLibraryFile(new Uint8Array(await file.arrayBuffer()));
-		if (shelf && library.project.id === shelf.project.id && library.made < shelf.made) throw new NotOpened(`This library file is older (${day(library.made)}, ${clock(library.made)}) than the library already here (${day(shelf.made)}, ${clock(shelf.made)}), so it was not opened.`);
+		if (shelf && library.made < shelf.made && library.projects.some((p) => shelf.projects.some((q) => q.id === p.id))) throw new NotOpened(`This library file is older (${day(library.made)}, ${clock(library.made)}) than the library already here (${day(shelf.made)}, ${clock(shelf.made)}), so it was not opened.`);
 		await replaceLibrary(library);
 		await takeAccess(library.sync);
 		navigator.storage?.persist?.().catch(() => false);
-		shelf = await shelf$1() ?? null;
+		await openShelf();
 		search.forget();
 		await connect();
 		keeper?.now();
@@ -3734,6 +4065,10 @@ async function openLibrary(file) {
 		const kept = shelf ? " The library you had is unchanged." : "";
 		await drawFront((error instanceof NotOpened ? error.message : `The library file could not be opened (${said(error)}).`) + kept);
 	}
+}
+async function openShelf() {
+	shelf = await shelf$1() ?? null;
+	if (shelf) choice = settled(shelf, await fact("choice"));
 }
 async function takeAccess(fresh) {
 	const held = await fact("access");
@@ -3790,29 +4125,67 @@ function unplacedLine() {
 	}) : null;
 }
 const openBooks = /* @__PURE__ */ new Set();
+let choices = null;
+let newChoice = false;
+function choose() {
+	const under = top.querySelector(".chooser");
+	if (aaOver) return history.back();
+	if (!shelf || !under || choices) return;
+	const held = shelf;
+	choices = openChoices(under, held.projects.map((project) => ({
+		project,
+		offers: offersIn(held, project.id)
+	})), choice, (to) => {
+		newChoice = to.project !== choice.project || to.group !== choice.group;
+		choice = to;
+		saveFact("choice", to).catch(() => void 0);
+		history.back();
+	}, () => history.back());
+	enter({ at: "choose" });
+}
+function drawLibraryTop(held) {
+	const offer = offersIn(held, choice.project).find((o) => o.group === choice.group);
+	render(top, [
+		chooserButton(projectName(), offer, choose),
+		el("button", {
+			className: "top-search",
+			attrs: {
+				type: "button",
+				"aria-label": "Search"
+			},
+			onClick: () => aaOver ? history.back() : void drawSearch()
+		}, [icon("search")]),
+		aaButton(),
+		el("p", {
+			className: "sync-line library-sync",
+			attrs: { role: "status" }
+		})
+	]);
+	top.hidden = false;
+	tellSync();
+}
 async function drawFront(note) {
 	open = null;
 	pages.settle();
 	chosen = null;
 	hideBar();
-	top.hidden = true;
-	const parts = [el("div", { className: "front-head" }, [el("h1", {
-		className: "front-title",
-		text: "Annota Reader"
-	}), aaButton()])];
-	parts.push(el("p", {
-		className: "front-small sync-line",
-		text: syncWords(),
-		attrs: { role: "status" }
-	}));
-	if (note) parts.push(el("p", {
+	const noteLine = note ? el("p", {
 		className: "front-note",
 		text: note,
 		attrs: { role: "status" }
-	}));
+	}) : null;
 	if (!shelf) {
+		top.hidden = true;
 		render(page, [
-			...parts,
+			el("div", { className: "front-head" }, [el("h1", {
+				className: "front-title",
+				text: "Annota Reader"
+			}), aaButton()]),
+			own.length > 0 ? el("p", {
+				className: "front-small",
+				text: syncWords()
+			}) : null,
+			noteLine,
 			el("p", {
 				className: "front-line",
 				text: `There is no library on ${HERE} yet. ${FIND_FILE}`
@@ -3827,67 +4200,74 @@ async function drawFront(note) {
 		return;
 	}
 	const held = shelf;
+	drawLibraryTop(held);
+	let reading = null;
 	const place = await fact("place");
 	const from = place && held.books.find((b) => b.stories.some((s) => s.key === place.key));
-	const story$3 = from?.stories.find((s) => s.key === place.key);
-	if (from && story$3) {
-		const whole = await story(story$3.key);
+	const story$2 = from?.stories.find((s) => s.key === place.key);
+	if (from && story$2) {
+		const whole = await story(story$2.key);
 		const at = whole ? pageAt(whole, place.at) : null;
-		parts.push(el("button", {
+		reading = el("button", {
 			className: "front-continue",
 			attrs: { type: "button" },
 			onClick: () => void openStory(place.key, place.at)
-		}, [
-			el("span", {
-				className: "front-small",
-				text: "Continue reading"
-			}),
-			el("span", {
-				className: "front-story",
-				text: story$3.title
-			}),
-			el("span", {
-				className: "front-small",
-				text: [from.title === story$3.title ? null : from.title, at ? `p. ${at}` : null].filter(Boolean).join(" · ")
-			})
-		]));
+		}, [el("span", {
+			className: "front-continue-label",
+			text: "Continue reading"
+		}), el("span", { className: "front-continue-where" }, [el("span", {
+			className: "front-story",
+			text: story$2.title
+		}), at ? el("span", {
+			className: "front-continue-page",
+			text: `p. ${at}`
+		}) : null])]);
 	}
-	parts.push(el("div", { className: "front-doors" }, [
-		button("Search", "front-door", () => void drawSearch()),
-		button("My marks", "front-door", () => void drawMarks()),
-		button("My claims", "front-door", () => void drawClaims())
-	]));
-	const grouped = new Set(held.groups.flatMap((g) => g.books));
-	const sections = [...held.groups.map((g) => ({
-		name: g.name,
-		books: held.books.filter((b) => g.books.includes(b.id))
-	})), {
-		name: held.groups.length ? "Not in a group" : "Books",
-		books: held.books.filter((b) => !grouped.has(b.id))
-	}];
-	for (const s of sections) if (s.books.length > 0) parts.push(el("h2", {
-		className: "front-group",
-		text: s.name
-	}), el("div", { className: "front-books" }, s.books.map(bookEntry)));
-	parts.push(el("div", { className: "front-foot" }, [
-		removedMarks(),
-		unplacedLine(),
-		el("p", {
+	const doors = el("div", { className: "front-doors" }, [button("My marks", "front-door", () => void drawMarks()), button("My claims", "front-door", () => void drawClaims())]);
+	const groups = choice.group === "all" ? offersIn(held, choice.project).slice(1) : [];
+	const list = (groups.length > 0 ? groups.map((o) => ({
+		name: o.name,
+		group: o.group
+	})) : [{
+		name: null,
+		group: choice.group
+	}]).flatMap(({ name, group }) => {
+		const books = booksIn(held, {
+			project: choice.project,
+			group
+		});
+		if (books.length === 0) return name === null ? [el("p", {
 			className: "front-line",
-			text: `Library written on the laptop on ${day(held.made)} at ${clock(held.made)}.${about?.library && about.library > held.made ? ` A newer one is in your Google Drive (${day(about.library)}, ${clock(about.library)}).` : ""}`
-		}),
-		picker("Open a newer library", "front-button"),
-		el("p", {
-			className: "front-small front-offline",
-			text: offline
-		}),
-		button("Check this app", "front-link", () => void drawCheck()),
-		el("p", {
-			className: "front-small",
-			text: DANGER
-		})
+			text: `There is no book here that can be read on ${HERE}.`
+		})] : [];
+		return [name === null ? null : el("h2", { className: "front-group library-group" }, [name, el("span", {
+			className: "library-group-count",
+			text: n(books.length, "book", "books")
+		})]), el("div", { className: "front-books" }, books.map(bookEntry))];
+	});
+	render(page, el("div", { className: "library" }, [
+		noteLine,
+		el("div", { className: "front-quick" }, [reading, doors]),
+		...list,
+		el("div", { className: "front-foot" }, [
+			removedMarks(),
+			unplacedLine(),
+			el("p", {
+				className: "front-line",
+				text: `Library written on the laptop on ${day(held.made)} at ${clock(held.made)}.${about?.library && about.library > held.made ? ` A newer one is in your Google Drive (${day(about.library)}, ${clock(about.library)}).` : ""}`
+			}),
+			picker("Open a newer library", "front-button"),
+			el("p", {
+				className: "front-small front-offline",
+				text: offline
+			}),
+			button("Check this app", "front-link", () => void drawCheck()),
+			el("p", {
+				className: "front-small",
+				text: DANGER
+			})
+		])
 	]));
-	render(page, parts);
 	window.scrollTo(0, 0);
 }
 function bookEntry(book) {
@@ -3980,7 +4360,7 @@ async function begin() {
 	try {
 		await bringForward();
 		openings = await noteOpening();
-		shelf = await shelf$1() ?? null;
+		await openShelf();
 		await readMarks();
 		lastTag = await fact("lastTag") ?? null;
 		await drawFront();
